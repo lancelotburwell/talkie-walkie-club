@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talkie Walkie Club</title>
-<meta name="description" content="Fancy a walk with people you haven't met yet? Small group walks in Zürich, 1 h 30 min.">
+<meta name="description" content="Fancy a walk with people you haven't met yet? Small group walks in Zürich, about an hour.">
 <meta property="og:title" content="Talkie Walkie Club · Zürich">
 <meta property="og:description" content="Fancy a walk with people you haven't met yet? First walk: Friday 11 December, 14:00.">
 <meta property="og:type" content="website">
@@ -37,10 +37,15 @@ html{scroll-snap-type:y mandatory}
 .cue{position:absolute;z-index:2;left:var(--px);bottom:clamp(18px,4vh,40px);width:44px;height:44px;margin-left:-22px;border:0;padding:6px 12px;background:none;cursor:pointer}
 .cue svg{display:block;width:20px;height:32px;opacity:.92}
 .cue:focus-visible{outline:3px solid #111;outline-offset:4px}
+.lang{position:fixed;z-index:10;top:12px;right:12px;display:flex;background:#f7f7f5;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.08)}
+.lang button{font:500 14px/1 "Fira Sans Condensed",sans-serif;letter-spacing:.06em;min-width:44px;min-height:36px;border:0;background:none;color:#777;cursor:pointer}
+.lang button[aria-pressed=true]{color:#111;background:var(--y)}
+.lang button:focus-visible{outline:3px solid #111;outline-offset:-3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<nav class="lang" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button></nav>
 <div class="page">
 <div class="pole" aria-hidden="true"></div>
 
@@ -71,20 +76,20 @@ html{scroll-snap-type:y mandatory}
 @media(max-width:700px){.loc{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding:26px 18px 24px}.loc.bolts::before{left:14px}.dia{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;text-align:left}.dia.bolts::before{left:14px}.how{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px)}.how summary{justify-content:flex-start;padding-left:40px}.how ol{padding-left:58px}.how.bolts::before{left:14px}}
 </style>
 <header class="top">
-  <div class="loc on-pole bolts" role="img" aria-label="Talkie Walkie Club, Zürich, 1 hour 30 minutes">
+  <div class="loc on-pole bolts" role="img" aria-label="Talkie Walkie Club, Zürich, 1 hour">
     <p class="mark">Talkie Walkie Club</p>
     <h1>Zürich</h1>
-    <p class="alt">1 h 30 min</p>
+    <p class="alt">1 h</p>
   </div>
-  <div class="dia on-pole bolts"><p class="b">Fancy a walk?</p><p class="s">With people you haven't met yet.</p></div>
+  <div class="dia on-pole bolts"><p class="b" data-t="h1">Fancy a walk?</p><p class="s" data-t="h2">With people you haven't met yet.</p></div>
   <details class="how on-pole bolts">
-    <summary>How it works</summary>
+    <summary data-t="how">How it works</summary>
     <ol>
-      <li>Pick the roles you'd feel comfortable in and sign up.</li>
-      <li>Once the group is full, I email everyone the meeting point and your role.</li>
-      <li>We meet, do a quick round of hellos, and walk through Zurich for about 1&nbsp;h&nbsp;30&nbsp;min.</li>
-      <li>Talk as much or as little as you like. The roles just give the conversation a start.</li>
-      <li>We finish somewhere you can grab a coffee if you feel like staying on.</li>
+      <li data-t="s1">Pick the roles you'd feel comfortable in and sign up.</li>
+      <li data-t="s2">Once the group is full, I email everyone the meeting point and your role.</li>
+      <li data-t="s3">We meet, do a quick round of hellos, and walk through Zurich for about an hour.</li>
+      <li data-t="s4">Talk as much or as little as you like. The roles just give the conversation a start.</li>
+      <li data-t="s5">We finish somewhere you can grab a coffee if you feel like staying on.</li>
     </ol>
   </details>
   <button class="cue" type="button" data-to="pickh" aria-label="Scroll to the roles"><svg viewBox="0 0 145 230" aria-hidden="true"><polygon points="48,0 97,0 97,115 145,115 72.5,230 0,115 48,115" fill="#e5508f"/></svg></button>
@@ -115,7 +120,7 @@ html{scroll-snap-type:y mandatory}
 @media(max-width:700px){.post{--w:calc(100% - 12px);--h:80px;--tip:40px}.plate{margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;justify-items:start;text-align:left}.plate.bolts::before{left:14px}.sign,.sign.l{margin-left:calc(var(--px) - 20px);padding:0 calc(var(--tip) + 10px) 0 34px;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}.sign.l.bolts::before{left:14px;right:auto}.sign.l::after{left:auto;right:0}.sign b{font-size:24px}.sign span{font-size:16px}}
 </style>
 <section class="pick" aria-labelledby="pickh">
-  <div class="plate on-pole bolts"><b id="pickh">Which roles suit you?</b><small>Pick all you'd feel comfortable in</small></div>
+  <div class="plate on-pole bolts"><b id="pickh" data-t="pick">Which roles suit you?</b><small data-t="pick2">Pick all you'd feel comfortable in</small></div>
   <div class="post" id="post" role="group" aria-label="Roles"></div>
   <button class="cue" type="button" data-to="join" aria-label="Scroll to sign up"><svg viewBox="0 0 145 230" aria-hidden="true"><polygon points="48,0 97,0 97,115 145,115 72.5,230 0,115 48,115" fill="#e5508f"/></svg></button>
 </section>
@@ -151,27 +156,27 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
 </style>
 <section class="join" id="join" aria-labelledby="joinh">
   <div class="board on-pole bolts">
-    <h2 id="joinh">Sign up</h2>
+    <h2 id="joinh" data-t="signup">Sign up</h2>
     <p class="chosen" id="chosen">Pick the roles you'd feel comfortable in on the signpost.</p>
-    <p class="rows"><span>First walk</span><b id="w-when"></b><small>Once the group is full, I'll email the meeting point and final roles.</small></p>
+    <p class="rows"><span data-t="first">First walk</span><b id="w-when"></b><small data-t="mailnote">Once the group is full, I'll email the meeting point and final roles.</small></p>
     <form id="f" novalidate>
       <div>
-        <label for="name">First name</label>
+        <label for="name" data-t="fname">First name</label>
         <input id="name" name="name" type="text" autocomplete="given-name" required>
       </div>
       <div>
-        <label for="email">Email</label>
+        <label for="email" data-t="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required>
       </div>
       <p class="err" id="err" role="alert"></p>
-      <button class="go" type="submit">Continue to payment · CHF 10</button>
-      <p class="small">Full refund if the walk doesn't go ahead. I only use your details to organise the walk.</p>
+      <button class="go" type="submit" data-t="pay">Continue to payment · CHF 10</button>
+      <p class="small" data-t="fine">Full refund if the walk doesn't go ahead. I only use your details to organise the walk.</p>
     </form>
     <div class="done" id="done" role="status">
-      <h3>Almost there</h3>
-      <p>Online payment isn't switched on yet. Send this to <span id="mail"></span>:</p>
+      <h3 data-t="almost">Almost there</h3>
+      <p><span data-t="nopay">Online payment isn't switched on yet. Send this to</span> <span id="mail"></span>:</p>
       <div class="box" id="summary"></div>
-      <p><a id="mailto" href="#">Open in your email app</a></p>
+      <p><a id="mailto" href="#" data-t="openmail">Open in your email app</a></p>
     </div>
     <p class="contact"><span id="foot"></span></p>
   </div>
@@ -185,17 +190,60 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     stripeLink: "https://buy.stripe.com/eVq5kE6Ck0Ap05x5U7gbm00",
     email: "talkiewalkieclub@gmail.com",
     walk: {
-      when: "Friday 11 December, 14:00"
+      when: { en: "Friday 11 December, 14:00", de: "Freitag, 11. Dezember, 14:00" }
     }
   };
 
   const ROLES = [
-    {id:"navigator", name:"Navigator", text:"Keeps us heading the right way", dir:"r"},
-    {id:"welcomer", name:"Welcomer", text:"Kicks off the round of hellos", dir:"r"},
-    {id:"local", name:"Local", text:"Brings a bit of local insight", dir:"r"},
-    {id:"newcomer", name:"Newcomer", text:"New in town, full of questions", dir:"l"},
-    {id:"photographer", name:"Photographer", text:"Takes a few photos along the way", dir:"l"}
+    {id:"navigator", name:"Navigator", dir:"r"},
+    {id:"welcomer", name:"Welcomer", dir:"r"},
+    {id:"local", name:"Local", dir:"r"},
+    {id:"newcomer", name:"Newcomer", dir:"l"},
+    {id:"photographer", name:"Photographer", dir:"l"}
   ];
+
+  const T = {
+    en: {
+      h1: "Fancy a walk?", h2: "With people you haven't met yet.", how: "How it works",
+      s1: "Pick the roles you'd feel comfortable in and sign up.",
+      s2: "Once the group is full, I email everyone the meeting point and your role.",
+      s3: "We meet, do a quick round of hellos, and walk through Zurich for about an hour.",
+      s4: "Talk as much or as little as you like. The roles just give the conversation a start.",
+      s5: "We finish somewhere you can grab a coffee if you feel like staying on.",
+      pick: "Which roles suit you?", pick2: "Pick all you'd feel comfortable in",
+      navigator: "Keeps us heading the right way", welcomer: "Kicks off the round of hellos", local: "Brings a bit of local insight",
+      newcomer: "New in town, full of questions", photographer: "Takes a few photos along the way",
+      signup: "Sign up", first: "First walk", mailnote: "Once the group is full, I'll email the meeting point and final roles.",
+      fname: "First name", email: "Email", pay: "Continue to payment · CHF 10",
+      fine: "Full refund if the walk doesn't go ahead. I only use your details to organise the walk.",
+      none: "Pick the roles you'd feel comfortable in on the signpost.", some: "You'd be comfortable as: ",
+      eRole: "Pick at least one role on the signpost.", eName: "Add your first name.", eMail: "That email doesn't look right.",
+      almost: "Almost there", nopay: "Online payment isn't switched on yet. Send this to", openmail: "Open in your email app",
+      tbc: "Date to come", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
+    },
+    de: {
+      h1: "Lust auf einen Spaziergang?", h2: "Mit Leuten, die du noch nicht kennst.", how: "So funktioniert's",
+      s1: "Wähle die Rollen, bei denen du dich wohlfühlst, und melde dich an.",
+      s2: "Sobald die Gruppe voll ist, schicke ich allen den Treffpunkt und die Rollen per E-Mail.",
+      s3: "Wir treffen uns, machen eine kurze Vorstellungsrunde und spazieren etwa eine Stunde durch Zürich.",
+      s4: "Rede so viel oder so wenig, wie du magst. Die Rollen helfen nur beim Einstieg ins Gespräch.",
+      s5: "Wir hören irgendwo auf, wo man noch einen Kaffee trinken kann, falls du Lust hast zu bleiben.",
+      pick: "Welche Rollen passen zu dir?", pick2: "Wähle alle, bei denen du dich wohlfühlst",
+      navigator: "Hält uns auf Kurs", welcomer: "Startet die Vorstellungsrunde", local: "Kennt die Stadt ein bisschen von innen",
+      newcomer: "Neu hier, voller Fragen", photographer: "Macht unterwegs ein paar Fotos",
+      signup: "Anmelden", first: "Erster Spaziergang", mailnote: "Sobald die Gruppe voll ist, schicke ich Treffpunkt und Rollen per E-Mail.",
+      fname: "Vorname", email: "E-Mail", pay: "Weiter zur Zahlung · CHF 10",
+      fine: "Volle Rückerstattung, falls der Spaziergang nicht stattfindet. Ich nutze deine Angaben nur zur Organisation.",
+      none: "Wähle oben die Rollen, bei denen du dich wohlfühlst.", some: "Passt für dich: ",
+      eRole: "Wähle mindestens eine Rolle.", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",
+      almost: "Fast geschafft", nopay: "Online-Zahlung ist noch nicht aktiv. Schick das an", openmail: "Im E-Mail-Programm öffnen",
+      tbc: "Datum folgt", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
+    }
+  };
+  let lang = "en";
+  try { lang = localStorage.getItem("twc-lang") || ((navigator.language || "").toLowerCase().startsWith("de") ? "de" : "en"); } catch(e) {}
+  if (!T[lang]) lang = "en";
+  const t = k => T[lang][k];
 
   const $ = id => document.getElementById(id);
 
@@ -203,11 +251,23 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
   $("foot").textContent = CONFIG.email;
 
   $("post").insertAdjacentHTML("beforeend", ROLES.map(r =>
-    `<button type="button" class="sign on-pole bolts${r.dir === "l" ? " l" : ""}" data-id="${r.id}" aria-pressed="false"><b>${r.name}</b><span>${r.text}</span></button>`
+    `<button type="button" class="sign on-pole bolts${r.dir === "l" ? " l" : ""}" data-id="${r.id}" aria-pressed="false"><b>${r.name}</b><span data-t="${r.id}"></span></button>`
   ).join(""));
 
-  const fill = (id, v, tbc) => { const el = $(id); el.textContent = v || tbc; el.classList.toggle("tbc", !v); };
-  fill("w-when", CONFIG.walk.when, "Date to come");
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+    const w = CONFIG.walk.when[lang]; const el = $("w-when"); el.textContent = w || t("tbc"); el.classList.toggle("tbc", !w);
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    const cues = document.querySelectorAll(".cue"); if (cues[0]) cues[0].setAttribute("aria-label", t("toRoles")); if (cues[1]) cues[1].setAttribute("aria-label", t("toJoin"));
+    $("err").textContent = "";
+    render();
+    try { fitPole(); } catch(e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+    lang = b.dataset.lang; try { localStorage.setItem("twc-lang", lang); } catch(e) {}
+    applyLang();
+  }));
 
   const picked = new Set();
   function render(){
@@ -215,9 +275,9 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     const c = $("chosen"); c.textContent = "";
     const names = ROLES.filter(r => picked.has(r.id)).map(r => r.name);
     if (names.length){
-      c.append("You'd be comfortable as: ");
+      c.append(t("some"));
       names.forEach((n, i) => { const s = document.createElement("strong"); s.textContent = n; c.append(s, i < names.length - 1 ? ", " : ""); });
-    } else c.textContent = "Pick the roles you'd feel comfortable in on the signpost.";
+    } else c.textContent = t("none");
     try{ localStorage.setItem("wtc-roles", JSON.stringify([...picked])); }catch(e){}
   }
 
@@ -232,7 +292,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
   });
 
   try{ const saved = JSON.parse(localStorage.getItem("wtc-roles") || "[]"); saved.forEach(id => { if (ROLES.some(r => r.id === id)) { picked.add(id); const b = document.querySelector(`.sign[data-id="${id}"]`); if (b) b.dataset.tip = Math.random() < .5 ? "red" : "blue"; } }); }catch(e){}
-  render();
+  applyLang();
 
   document.querySelectorAll(".cue").forEach(c => c.addEventListener("click", () => {
     const t = document.getElementById(c.dataset.to);
@@ -257,22 +317,22 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     const name = $("name").value.trim();
     const email = $("email").value.trim();
     const err = $("err");
-    if (!picked.size) { err.textContent = "Pick at least one role on the signpost."; document.querySelector(".sign").focus(); return; }
+    if (!picked.size) { err.textContent = t("eRole"); document.querySelector(".sign").focus(); return; }
     const roleIds = ROLES.filter(r => picked.has(r.id)).map(r => r.id);
     const roleNames = ROLES.filter(r => picked.has(r.id)).map(r => r.name).join(", ");
-    if (!name) { err.textContent = "Add your first name."; $("name").focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "That email doesn't look right."; $("email").focus(); return; }
+    if (!name) { err.textContent = t("eName"); $("name").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = t("eMail"); $("email").focus(); return; }
     err.textContent = "";
 
     if (CONFIG.stripeLink.startsWith("https://")) {
       // role + times go to Stripe as client_reference_id (letters, digits, - and _ only)
       const ref = ("roles_" + roleIds.join("-")).slice(0, 200);
       window.location.href = CONFIG.stripeLink + (CONFIG.stripeLink.includes("?") ? "&" : "?") +
-        "prefilled_email=" + encodeURIComponent(email) + "&client_reference_id=" + encodeURIComponent(ref);
+        "prefilled_email=" + encodeURIComponent(email) + "&client_reference_id=" + encodeURIComponent(ref) + (lang === "de" ? "&locale=de" : "");
       return;
     }
 
-    const body = `Name: ${name}\nEmail: ${email}\nHappy with: ${roleNames}\nWalk: ${CONFIG.walk.when || "first walk"}`;
+    const body = `Name: ${name}\nEmail: ${email}\nHappy with: ${roleNames}\nWalk: ${CONFIG.walk.when.en}`;
     $("summary").textContent = body;
     $("mailto").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Talkie Walkie Club sign-up") + "&body=" + encodeURIComponent(body);
     $("f").style.display = "none";
