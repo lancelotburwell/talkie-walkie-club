@@ -153,6 +153,14 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
 .done h3{margin:0 0 10px;font:500 24px/1.1 "Fira Sans Condensed",sans-serif}
 .done .box{border:1.5px solid #bdbab2;padding:14px;font-size:15px;white-space:pre-wrap;margin:14px 0;background:#fff}
 .done a{color:inherit;font-weight:600}
+.notify{margin-top:22px;padding-top:18px;border-top:1.5px solid #111;display:grid;gap:8px}
+.notify label{font:400 15px/1.35 "Fira Sans Condensed",sans-serif;text-align:center;margin:0}
+.nrow{display:flex;gap:8px}
+.nrow input{flex:1;min-width:0;min-height:46px}
+.nrow button{flex:none;min-height:46px;padding:0 16px;border:1.5px solid #111;border-radius:2px;background:#f7f7f5;color:#111;font:500 16px/1 "Fira Sans Condensed",sans-serif;cursor:pointer}
+.nrow button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.nmsg{margin:0;min-height:1.3em;text-align:center;font:400 14px/1.3 "Fira Sans Condensed",sans-serif}
+.full{margin:0 0 4px;padding:10px 12px;background:#111;color:#f7f7f5;text-align:center;font:500 17px/1.3 "Fira Sans Condensed",sans-serif;border-radius:2px}
 .contact a{color:#555}
 .contact{margin:18px 0 0;text-align:center;font:400 14px/1.3 "Fira Sans Condensed",sans-serif;color:#555}
 @media(max-width:700px){.join{padding-left:calc(var(--px) - 20px);padding-right:12px}.board{margin:0;padding-left:42px}.board.bolts::before{left:14px}}
@@ -166,6 +174,15 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
       <p class="err" id="err" role="alert"></p>
       <button class="go" type="submit" data-t="pay">Continue to payment · CHF 10</button>
       <p class="small" data-t="fine">Full refund if the walk doesn't go ahead. I only use your details to organise the walk.</p>
+    </form>
+    <p class="full" id="full" data-t="full" hidden></p>
+    <form class="notify" id="nf" novalidate>
+      <label for="nemail" data-t="nlabel">Can't make it, or is it full? Get the next date by email.</label>
+      <div class="nrow">
+        <input id="nemail" type="email" autocomplete="email" data-tp="nph" placeholder="you@example.com" required>
+        <button type="submit" id="nbtn" data-t="nbtn">Notify me</button>
+      </div>
+      <p class="nmsg" id="nmsg" role="status"></p>
     </form>
     <div class="done" id="done" role="status">
       <h3 data-t="almost">Almost there</h3>
@@ -184,6 +201,8 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
   const CONFIG = {
     stripeLink: "https://buy.stripe.com/eVq5kE6Ck0Ap05x5U7gbm00",
     email: "talkiewalkieclub@gmail.com",
+    full: false,   // set to true when the walk is full: hides payment, keeps the email sign-up
+    listForm: "https://assets.mailerlite.com/jsonp/2851467/forms/206146898066671204/subscribe",
     walk: {
       when: { en: "Friday 11 December, 14:00", de: "Freitag, 11. Dezember, 14:00" },
       start: "20261211T130000Z", end: "20261211T140000Z"   // UTC, for the calendar links
@@ -215,7 +234,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
       none: "Pick the roles you'd feel comfortable in on the signpost.", some: "You'd be comfortable as: ",
       eRole: "Pick at least one role on the signpost.", eName: "Add your first name.", eMail: "That email doesn't look right.",
       almost: "Almost there", nopay: "Online payment isn't switched on yet. Send this to", openmail: "Open in your email app",
-      tbc: "Date to come", legal: "Legal notice", calApple: "Apple / Outlook", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
+      tbc: "Date to come", legal: "Legal notice", nlabel: "Can't make it, or is it full? Get the next date by email.", nbtn: "Notify me", nph: "you@example.com", nok: "Thanks! I'll let you know about the next walk.", nerr: "That didn't work. Try again, or email me.", full: "This walk is full. Leave your email below for the next one.", calApple: "Apple / Outlook", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
     },
     de: {
       h1: "Lust auf einen Spaziergang?", h2: "Mit Leuten, die du noch nicht kennst.", how: "So funktioniert's",
@@ -232,7 +251,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
       none: "Wähle oben die Rollen, bei denen du dich wohlfühlst.", some: "Passt für dich: ",
       eRole: "Wähle mindestens eine Rolle.", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",
       almost: "Fast geschafft", nopay: "Online-Zahlung ist noch nicht aktiv. Schick das an", openmail: "Im E-Mail-Programm öffnen",
-      tbc: "Datum folgt", legal: "Impressum", calApple: "Apple / Outlook", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
+      tbc: "Datum folgt", legal: "Impressum", nlabel: "Keine Zeit oder schon voll? Erfahre den nächsten Termin per E-Mail.", nbtn: "Benachrichtigen", nph: "du@beispiel.ch", nok: "Danke! Ich melde mich zum nächsten Spaziergang.", nerr: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.", full: "Dieser Spaziergang ist voll. Hinterlass unten deine E-Mail für den nächsten.", calApple: "Apple / Outlook", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
     }
   };
   let lang = "en";
@@ -258,6 +277,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
   function applyLang(){
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("[data-tp]").forEach(el => { el.placeholder = t(el.dataset.tp); });
     const w = CONFIG.walk.when[lang]; const el = $("w-when"); el.textContent = w || t("tbc"); el.classList.toggle("tbc", !w);
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     const cues = document.querySelectorAll(".cue"); if (cues[0]) cues[0].setAttribute("aria-label", t("toRoles")); if (cues[1]) cues[1].setAttribute("aria-label", t("toJoin"));
@@ -312,6 +332,21 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
   fitPole();
   addEventListener("resize", fitPole);
   if (document.fonts) document.fonts.ready.then(fitPole);
+
+  if (CONFIG.full) { $("f").hidden = true; $("full").hidden = false; }
+
+  $("nf").addEventListener("submit", e => {
+    e.preventDefault();
+    const em = $("nemail").value.trim(), msg = $("nmsg");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = t("eMail"); $("nemail").focus(); return; }
+    const fd = new FormData();
+    fd.append("fields[email]", em); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+    $("nbtn").disabled = true;
+    fetch(CONFIG.listForm, { method: "POST", body: fd, mode: "no-cors" })
+      .then(() => { msg.textContent = t("nok"); $("nemail").value = ""; })
+      .catch(() => { msg.textContent = t("nerr"); })
+      .finally(() => { $("nbtn").disabled = false; });
+  });
 
   $("f").addEventListener("submit", e => {
     e.preventDefault();
