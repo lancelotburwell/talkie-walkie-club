@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talkie Walkie Club</title>
+<meta name="description" content="Let's go for a walk with people you haven't met yet. Small group walks in Zürich, 1 h 30 min.">
+<meta property="og:title" content="Talkie Walkie Club · Zürich">
+<meta property="og:description" content="Let's go for a walk with people you haven't met yet. First walk: Friday 11 December, 14:00.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&family=Fira+Sans+Condensed:ital,wght@0,300;0,400;0,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: short, friendly, no pitch
+   IDEA: the whole page is one Swiss Wanderweg signpost: one galvanised pole from cap to footing
+   PICTURE: place sign, sentence sign, role signs and a sign-up board all bolted to the same pole
+   COLOUR and TYPE: RAL 1007 yellow, black, white plates; Barlow Condensed + Fira Sans Condensed
+   LAYOUT: pole down the centre (left edge on phones); signs branch left and right off it */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111110);--ink:light-dark(#111110,#f3f1ea);--soft:light-dark(#5b5a55,#b4b1a6);--y:#f0a900;--yk:#111110;--line:light-dark(#e3e0d6,#2b2a27);--field:light-dark(#fff,#1b1a18);--stone:light-dark(#e8e6e1,#1d1c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Arial Narrow,sans-serif}
+.page{--pole:26px;--px:50%;--half:13px;position:relative}
+.page>.pole{position:absolute;z-index:1;left:calc(var(--px) - var(--half));top:18px;bottom:64px;width:var(--pole);background:linear-gradient(90deg,#80868b,#cfd4d7 35%,#eef1f2 45%,#a3a9ad 65%,#6c7276)}
+.page>.pole::before{content:"";position:absolute;left:-2px;top:-10px;width:30px;height:12px;border-radius:15px 15px 2px 2px;background:linear-gradient(90deg,#8d9398,#e3e6e8 45%,#7b8186)}
+.page>.pole::after{content:"";position:absolute;left:-42px;bottom:-12px;width:110px;height:12px;background:#8b8f92;border-radius:2px 2px 0 0}
+.on-pole{position:relative;z-index:2}
+.bolts::before{content:"";position:absolute;pointer-events:none;top:12px;bottom:12px;width:12px;background:radial-gradient(circle,#6f757a 0 2.5px,transparent 3.5px) top/12px 12px no-repeat,radial-gradient(circle,#6f757a 0 2.5px,transparent 3.5px) bottom/12px 12px no-repeat}
+@media(max-width:700px){.page{--px:24px}}
+/* three full-screen stops down one pole: place, roles, sign-up */
+html{scroll-snap-type:y mandatory}
+.top,.pick,.join{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:grid;align-content:center;box-sizing:border-box}
+.top,.pick{position:relative}
+/* scroll cue: the yellow painted Richtungspfeil (Markierung, 230 x 145 mm) pointing down, fixed to the pole */
+.cue{position:absolute;z-index:2;left:var(--px);bottom:clamp(18px,4vh,40px);width:44px;height:44px;margin-left:-22px;border:0;padding:6px 12px;background:none;cursor:pointer}
+.cue svg{display:block;width:20px;height:32px;opacity:.92}
+.cue:focus-visible{outline:3px solid #111;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="pole" aria-hidden="true"></div>
+
+<style>
+/* header: a white Standortfeld (no arrow) on the pole; the line beside it is plain text */
+.top{padding:44px 0 clamp(36px,5vw,60px);display:grid;gap:clamp(22px,3vw,34px)}
+.loc{justify-self:center;display:grid;justify-items:center;gap:6px;width:min(440px,calc(100% - 32px));padding:34px 24px 32px;background:#f7f7f5;color:#111;text-align:center;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06)}
+.loc.bolts::before{left:calc(50% - 6px);top:10px;bottom:10px}
+.loc .mark{margin:0;font:300 clamp(14px,1.8vw,18px)/1 "Fira Sans Condensed",sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.loc h1{margin:0;font:500 clamp(54px,8vw,96px)/1 "Fira Sans Condensed",sans-serif}
+.loc .alt{margin:0;font:400 clamp(22px,2.6vw,30px)/1 "Fira Sans Condensed",sans-serif}
+/* second white plate on the pole, same family as the location plate */
+.dia{justify-self:center;display:grid;gap:4px;width:min(340px,calc(100% - 32px));padding:22px 24px 20px;background:#f7f7f5;color:#111;text-align:center;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);font-family:"Fira Sans Condensed",sans-serif}
+.dia.bolts::before{left:calc(50% - 6px);top:8px;bottom:8px}
+.dia p{margin:0}
+.dia .b{font-weight:500;font-size:26px;line-height:1.15}
+.dia .s{font-weight:400;font-size:18px;line-height:1.25;color:#333}
+@media(max-width:700px){.loc{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding:26px 18px 24px}.loc.bolts::before{left:14px}.dia{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;text-align:left}.dia.bolts::before{left:14px}}
+</style>
+<header class="top">
+  <div class="loc on-pole bolts" role="img" aria-label="Talkie Walkie Club, Zürich, 1 hour 30 minutes">
+    <p class="mark">Talkie Walkie Club</p>
+    <h1>Zürich</h1>
+    <p class="alt">1 h 30 min</p>
+  </div>
+  <div class="dia on-pole bolts"><p class="b">Let's go for a walk.</p><p class="s">With people you haven't met yet.</p></div>
+  <button class="cue" type="button" data-to="pickh" aria-label="Scroll to the roles"><svg viewBox="0 0 145 230" aria-hidden="true"><polygon points="48,0 97,0 97,115 145,115 72.5,230 0,115 48,115" fill="#e5508f"/></svg></button>
+</header>
+
+<style>
+/* role signs after SN 640 829a: RAL 1007, black text, signs in front of the pole,
+   same-direction signs grouped, white-red-white Bergwanderweg tip marks the choice */
+.pick{background:var(--stone);padding:clamp(36px,5vw,60px) 0}
+.plate{display:grid;justify-items:center;width:min(300px,calc(100% - 32px));margin:0 auto 10px;padding:18px 20px 17px;background:#f6f6f4;color:#111;text-align:center;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.plate.bolts::before{left:calc(50% - 6px);top:7px;bottom:7px}
+.plate b{font:500 24px/1.1 "Fira Sans Condensed",sans-serif}
+.plate small{font:400 15px/1.3 "Fira Sans Condensed",sans-serif;color:#444}
+.post{--w:min(352px,calc(50% + 6px));--h:86px;--tip:43px;display:grid;gap:6px}
+.sign{display:flex;flex-direction:column;justify-content:center;width:var(--w);height:var(--h);margin-left:calc(50% - 20px);padding:0 calc(var(--tip) + 12px) 0 34px;border:0;background:var(--y);color:#111;font-family:"Fira Sans Condensed",sans-serif;text-align:left;cursor:pointer;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);transition:filter .2s}
+.sign.l{margin-left:calc(50% + 20px - var(--w));padding:0 34px 0 calc(var(--tip) + 12px);clip-path:polygon(var(--tip) 0,100% 0,100% 100%,var(--tip) 100%,0 50%)}
+.sign b{font-weight:500;font-size:27px;line-height:1.08}
+.sign span{font-size:17px;line-height:1.2}
+.sign.bolts::before{left:14px;top:10px;bottom:10px}
+.sign.l.bolts::before{left:auto;right:14px}
+.sign::after{content:"";position:absolute;top:0;bottom:0;right:0;width:var(--tip);background:linear-gradient(180deg,#f6f6f4 0 34%,#c1121c 34% 66%,#f6f6f4 66%);opacity:0;transition:opacity .2s}
+.sign.l::after{right:auto;left:0}
+.sign[aria-pressed=true]::after{opacity:1}
+.sign[data-tip=blue]::after{background:linear-gradient(180deg,#f6f6f4 0 34%,#1f5fa6 34% 66%,#f6f6f4 66%)}
+.sign:hover{filter:brightness(1.06)}
+.sign:focus-visible{outline:none;filter:brightness(1.1)}
+.sign:focus-visible b{text-decoration:underline 2px;text-underline-offset:4px}
+@media(max-width:700px){.post{--w:calc(100% - 12px);--h:80px;--tip:40px}.plate{margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;justify-items:start;text-align:left}.plate.bolts::before{left:14px}.sign,.sign.l{margin-left:calc(var(--px) - 20px);padding:0 calc(var(--tip) + 10px) 0 34px;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}.sign.l.bolts::before{left:14px;right:auto}.sign.l::after{left:auto;right:0}.sign b{font-size:24px}.sign span{font-size:16px}}
+</style>
+<section class="pick" aria-labelledby="pickh">
+  <div class="plate on-pole bolts"><b id="pickh">Which roles suit you?</b><small>Pick all you'd feel comfortable in</small></div>
+  <div class="post" id="post" role="group" aria-label="Roles"></div>
+  <button class="cue" type="button" data-to="join" aria-label="Scroll to sign up"><svg viewBox="0 0 145 230" aria-hidden="true"><polygon points="48,0 97,0 97,115 145,115 72.5,230 0,115 48,115" fill="#e5508f"/></svg></button>
+</section>
+
+<style>
+/* sign-up: a plain white plate on the pole, walk details set like a signpost's destination/time rows */
+.join{padding:clamp(36px,5vw,60px) 16px clamp(50px,6vw,70px)}
+.board{width:min(480px,100%);margin:0 auto;padding:30px clamp(20px,4vw,34px) 28px;background:#f7f7f5;color:#111;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06)}
+.board.bolts::before{left:calc(50% - 6px);top:10px;bottom:10px}
+.board h2{margin:0 0 4px;font:500 30px/1.1 "Fira Sans Condensed",sans-serif;text-align:center}
+.chosen{margin:0 0 22px;text-align:center;font:400 16px/1.35 "Fira Sans Condensed",sans-serif;color:#444}
+.chosen strong{color:#111;font-weight:600}
+.rows{margin:0 0 24px;padding:14px 0;border-top:1.5px solid #111;border-bottom:1.5px solid #111;display:grid;justify-items:center;gap:2px;text-align:center;font:400 17px/1.3 "Fira Sans Condensed",sans-serif}
+.rows b{font-weight:500;font-size:24px}
+.rows small{margin-top:8px;font-size:14px;white-space:nowrap;line-height:1.4;color:#555}
+@media(max-width:480px){.rows small{white-space:normal}}
+.board form{display:grid;gap:16px}
+label{display:block;margin-bottom:5px;font:500 16px/1.2 "Fira Sans Condensed",sans-serif}
+input[type=text],input[type=email]{width:100%;font:inherit;font-size:16px;padding:11px 12px;min-height:46px;border:1.5px solid #bdbab2;border-radius:2px;background:#fff;color:#111}
+input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#111}
+.go{font:500 clamp(17px,4.6vw,20px)/1 "Fira Sans Condensed",sans-serif;white-space:nowrap;min-height:54px;padding:0 24px;border:0;border-radius:2px;background:var(--y);color:#111;cursor:pointer;width:100%}
+.go:focus-visible{outline:3px solid #111;outline-offset:3px}
+.err{color:#b3261e;font-weight:600;margin:0;min-height:1.4em;font-size:15px}
+.err:empty{display:none}
+.small{font:400 14px/1.4 "Fira Sans Condensed",sans-serif;color:#555;margin:0;text-align:center}
+.done{display:none}
+.done.on{display:block}
+.done h3{margin:0 0 10px;font:500 24px/1.1 "Fira Sans Condensed",sans-serif}
+.done .box{border:1.5px solid #bdbab2;padding:14px;font-size:15px;white-space:pre-wrap;margin:14px 0;background:#fff}
+.done a{color:inherit;font-weight:600}
+.contact{margin:18px 0 0;text-align:center;font:400 14px/1.3 "Fira Sans Condensed",sans-serif;color:#555}
+@media(max-width:700px){.join{padding-left:calc(var(--px) - 20px);padding-right:12px}.board{margin:0;padding-left:42px}.board.bolts::before{left:14px}}
+</style>
+<section class="join" id="join" aria-labelledby="joinh">
+  <div class="board on-pole bolts">
+    <h2 id="joinh">Sign up</h2>
+    <p class="chosen" id="chosen">Pick the roles you'd feel comfortable in on the signpost.</p>
+    <p class="rows"><span>First walk</span><b id="w-when"></b><small>Once the group is full, I'll email the meeting point and final roles.</small></p>
+    <form id="f" novalidate>
+      <div>
+        <label for="name">First name</label>
+        <input id="name" name="name" type="text" autocomplete="given-name" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="go" type="submit">Continue to payment · CHF 10</button>
+      <p class="small">I only use your details to organise the walk.</p>
+    </form>
+    <div class="done" id="done" role="status">
+      <h3>Almost there</h3>
+      <p>Online payment isn't switched on yet. Send this to <span id="mail"></span>:</p>
+      <div class="box" id="summary"></div>
+      <p><a id="mailto" href="#">Open in your email app</a></p>
+    </div>
+    <p class="contact"><span id="foot"></span></p>
+  </div>
+</section>
+</div>
+
+<script>
+{
+  // Settings: paste your Stripe Payment Link and email here.
+  const CONFIG = {
+    stripeLink: "https://buy.stripe.com/test_8x23cwbZB0Gzbplg5s67S00",
+    email: "talkiewalkieclub@gmail.com",
+    walk: {
+      when: "Friday 11 December, 14:00"
+    }
+  };
+
+  const ROLES = [
+    {id:"navigator", name:"Navigator", text:"Keeps us heading the right way", dir:"r"},
+    {id:"welcomer", name:"Welcomer", text:"Kicks off the round of hellos", dir:"r"},
+    {id:"local", name:"Local", text:"Brings a bit of local insight", dir:"r"},
+    {id:"newcomer", name:"Newcomer", text:"New in town, full of questions", dir:"l"},
+    {id:"photographer", name:"Photographer", text:"Takes a few photos along the way", dir:"l"}
+  ];
+
+  const $ = id => document.getElementById(id);
+
+  $("mail").textContent = CONFIG.email;
+  $("foot").textContent = CONFIG.email;
+
+  $("post").insertAdjacentHTML("beforeend", ROLES.map(r =>
+    `<button type="button" class="sign on-pole bolts${r.dir === "l" ? " l" : ""}" data-id="${r.id}" aria-pressed="false"><b>${r.name}</b><span>${r.text}</span></button>`
+  ).join(""));
+
+  const fill = (id, v, tbc) => { const el = $(id); el.textContent = v || tbc; el.classList.toggle("tbc", !v); };
+  fill("w-when", CONFIG.walk.when, "Date to come");
+
+  const picked = new Set();
+  function render(){
+    document.querySelectorAll(".sign").forEach(b => b.setAttribute("aria-pressed", String(picked.has(b.dataset.id))));
+    const c = $("chosen"); c.textContent = "";
+    const names = ROLES.filter(r => picked.has(r.id)).map(r => r.name);
+    if (names.length){
+      c.append("You'd be comfortable as: ");
+      names.forEach((n, i) => { const s = document.createElement("strong"); s.textContent = n; c.append(s, i < names.length - 1 ? ", " : ""); });
+    } else c.textContent = "Pick the roles you'd feel comfortable in on the signpost.";
+    try{ localStorage.setItem("wtc-roles", JSON.stringify([...picked])); }catch(e){}
+  }
+
+  $("post").addEventListener("click", e => {
+    const b = e.target.closest(".sign"); if (!b) return;
+    const id = b.dataset.id;
+    if (picked.has(id)) picked.delete(id);
+    else { picked.add(id); b.dataset.tip = Math.random() < .5 ? "red" : "blue"; }
+    $("err").textContent = "";
+    render();
+
+  });
+
+  try{ const saved = JSON.parse(localStorage.getItem("wtc-roles") || "[]"); saved.forEach(id => { if (ROLES.some(r => r.id === id)) { picked.add(id); const b = document.querySelector(`.sign[data-id="${id}"]`); if (b) b.dataset.tip = Math.random() < .5 ? "red" : "blue"; } }); }catch(e){}
+  render();
+
+  document.querySelectorAll(".cue").forEach(c => c.addEventListener("click", () => {
+    const t = document.getElementById(c.dataset.to);
+    (t.closest("section") || t).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+  }));
+
+  // pole starts just above the top plate and ends just under the sign-up plate
+  const page = document.querySelector(".page"), pole = page.querySelector(".pole");
+  function fitPole(){
+    const pr = page.getBoundingClientRect();
+    const top = document.querySelector(".loc").getBoundingClientRect().top - pr.top - 26;
+    const end = document.querySelector(".board").getBoundingClientRect().bottom - pr.top + 34;
+    pole.style.top = Math.max(10, top) + "px";
+    pole.style.bottom = Math.max(0, pr.height - end) + "px";
+  }
+  fitPole();
+  addEventListener("resize", fitPole);
+  if (document.fonts) document.fonts.ready.then(fitPole);
+
+  $("f").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("name").value.trim();
+    const email = $("email").value.trim();
+    const err = $("err");
+    if (!picked.size) { err.textContent = "Pick at least one role on the signpost."; document.querySelector(".sign").focus(); return; }
+    const roleIds = ROLES.filter(r => picked.has(r.id)).map(r => r.id);
+    const roleNames = ROLES.filter(r => picked.has(r.id)).map(r => r.name).join(", ");
+    if (!name) { err.textContent = "Add your first name."; $("name").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "That email doesn't look right."; $("email").focus(); return; }
+    err.textContent = "";
+
+    if (CONFIG.stripeLink.startsWith("https://")) {
+      // role + times go to Stripe as client_reference_id (letters, digits, - and _ only)
+      const ref = ("roles_" + roleIds.join("-")).slice(0, 200);
+      window.location.href = CONFIG.stripeLink + (CONFIG.stripeLink.includes("?") ? "&" : "?") +
+        "prefilled_email=" + encodeURIComponent(email) + "&client_reference_id=" + encodeURIComponent(ref);
+      return;
+    }
+
+    const body = `Name: ${name}\nEmail: ${email}\nHappy with: ${roleNames}\nWalk: ${CONFIG.walk.when || "first walk"}`;
+    $("summary").textContent = body;
+    $("mailto").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Talkie Walkie Club sign-up") + "&body=" + encodeURIComponent(body);
+    $("f").style.display = "none";
+    $("done").classList.add("on");
+    $("done").scrollIntoView({block:"start"});
+  });
+}
+</script>
+</body>
+</html>
