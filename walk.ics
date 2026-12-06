@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Talkie Walkie Club//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:walk-20261211@talkiewalkie.club
+DTSTAMP:20261206T220000Z
+DTSTART:20261211T130000Z
+DTEND:20261211T140000Z
+SUMMARY:Talkie Walkie Club walk
+LOCATION:Zürich (meeting point by email)
+DESCRIPTION:About an hour of walking and talking with people you haven't met yet. The meeting point comes by email once the group is full. https://talkiewalkie.club
+URL:https://talkiewalkie.club
+END:VEVENT
+END:VCALENDAR
