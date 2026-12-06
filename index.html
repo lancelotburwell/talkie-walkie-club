@@ -64,10 +64,12 @@ html{scroll-snap-type:y mandatory}
 .dia .b{font-weight:500;font-size:26px;line-height:1.15}
 .dia .s{font-weight:400;font-size:18px;line-height:1.25;color:#333}
 .when{display:grid;gap:4px;margin-top:14px;padding-top:14px;border-top:1.5px solid #111}
-.when .wd{font-weight:500;font-size:22px;line-height:1.15}
+.when .wd{font-weight:500;font-size:clamp(17px,4.6vw,22px);line-height:1.2}
 .when .wp{font-size:17px}
 .when .wc{font-size:15px;line-height:1.35;color:#333;margin-top:4px}
 .joinb{margin-top:10px;min-height:52px;border:0;border-radius:2px;background:var(--y);color:#111;font:500 20px/1 "Fira Sans Condensed",sans-serif;cursor:pointer}
+.nextd{margin-top:2px;min-height:40px;border:0;background:none;color:#333;font:400 15px/1.2 "Fira Sans Condensed",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nextd:focus-visible{outline:3px solid #111}
 .joinb:focus-visible{outline:3px solid #111;outline-offset:3px}
 /* "How it works": a small white plate that opens like a folded info card */
 .how{justify-self:center;width:min(340px,calc(100% - 32px));background:#e5508f;color:#111;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);font-family:"Fira Sans Condensed",sans-serif}
@@ -88,8 +90,8 @@ html{scroll-snap-type:y mandatory}
     <p class="alt">1 h</p>
   </div>
   <div class="dia on-pole bolts"><p class="b" data-t="h1">Fancy a walk?</p><p class="s" data-t="h2">With people you haven't met yet.</p>
-    <div class="when"><p class="wd" id="hero-when"></p><p class="wp" data-t="wplace">Bellevue, Zürich · CHF 10</p><p class="wc" data-t="wcome">Up to six of us, an hour on foot, coffee after if you fancy it.</p>
-    <button class="joinb" type="button" id="joinbtn" data-t="joinbtn">Join the walk</button></div></div>
+    <div class="when"><p class="wd" id="hero-when"></p><button class="joinb" type="button" id="joinbtn" data-t="joinbtn">Join the walk</button>
+    <button class="nextd" type="button" id="nextbtn" data-t="nextd">Can't make Friday? Get the next date</button></div></div>
   <details class="how on-pole bolts">
     <summary data-t="how">How it works</summary>
     <ol>
@@ -213,6 +215,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     listForm: "https://assets.mailerlite.com/jsonp/2851467/forms/206146898066671204/subscribe",
     walk: {
       when: { en: "Friday 11 December, 14:00", de: "Freitag, 11. Dezember, 14:00" },
+      short: { en: "Fri\u00a011\u00a0Dec · 14:00 · Bellevue · CHF\u00a010", de: "Fr\u00a011.\u00a0Dez · 14:00 · Bellevue · CHF\u00a010" },
       start: "20261211T130000Z", end: "20261211T140000Z"   // UTC, for the calendar links
     }
   };
@@ -230,12 +233,12 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
       h1: "Fancy a walk?", h2: "With people you haven't met yet.", how: "How it works",
       s1: "Pick a role, or just come as a Wanderer.",
       s2: "It goes ahead with 3 or more. I confirm by Thursday 18:00 and send the exact meeting point.",
-      s3: "About an hour of walking and talking. Coffee after, if you like.",
+      s3: "Up to six of us, about an hour of walking and talking. Coffee after, if you like.",
       s4: "Bad weather? I move the walk or refund you.",
       pick: "Which roles suit you?", pick2: "Pick all you'd feel comfortable in",
       navigator: "Keeps us heading the right way", welcomer: "Kicks off the round of hellos", local: "Shows us one thing they like",
       newcomer: "New in town, full of questions", photographer: "Takes a few photos along the way", wanderer: "Just here for the walk and the chat",
-      wplace: "Bellevue, Zürich · CHF 10", wcome: "Up to six of us, an hour on foot, coffee after if you fancy it.", joinbtn: "Join the walk",
+      wplace: "Bellevue, Zürich · CHF 10", wcome: "Up to six of us, an hour on foot, coffee after if you fancy it.", joinbtn: "Join the walk", nextd: "Can't make Friday? Get the next date",
       signup: "Sign up", first: "First walk", mailnote: "I'll confirm by Thursday 18:00 and email the exact meeting point.",
       fname: "First name", email: "Email", pay: "Continue to payment · CHF 10",
       fine: "Full refund if it doesn't go ahead.",
@@ -248,12 +251,12 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
       h1: "Lust auf einen Spaziergang?", h2: "Mit Leuten, die du noch nicht kennst.", how: "So funktioniert's",
       s1: "Rolle wählen, oder einfach als Wanderer mitkommen.",
       s2: "Ab 3 Leuten findet er statt. Ich bestätige bis Donnerstag 18:00 und schicke den genauen Treffpunkt.",
-      s3: "Rund eine Stunde spazieren und reden. Danach Kaffee, wer mag.",
+      s3: "Höchstens sechs Leute, rund eine Stunde spazieren und reden. Danach Kaffee, wer mag.",
       s4: "Schlechtes Wetter? Ich verschiebe oder erstatte dir das Geld.",
       pick: "Welche Rollen passen zu dir?", pick2: "Wähle alle, bei denen du dich wohlfühlst",
       navigator: "Hält uns auf Kurs", welcomer: "Startet die Vorstellungsrunde", local: "Zeigt uns etwas, das er/sie mag",
       newcomer: "Neu hier, voller Fragen", photographer: "Macht unterwegs ein paar Fotos", wanderer: "Einfach dabei, zum Laufen und Plaudern",
-      wplace: "Bellevue, Zürich · CHF 10", wcome: "Höchstens sechs Leute, eine Stunde zu Fuss, danach Kaffee, wer mag.", joinbtn: "Mitkommen",
+      wplace: "Bellevue, Zürich · CHF 10", wcome: "Höchstens sechs Leute, eine Stunde zu Fuss, danach Kaffee, wer mag.", joinbtn: "Mitkommen", nextd: "Freitag geht nicht? Nächsten Termin erfahren",
       signup: "Anmelden", first: "Erster Spaziergang", mailnote: "Ich bestätige bis Donnerstag 18:00 und schicke den genauen Treffpunkt per E-Mail.",
       fname: "Vorname", email: "E-Mail", pay: "Weiter zur Zahlung · CHF 10",
       fine: "Volle Rückerstattung, falls er nicht stattfindet.",
@@ -287,7 +290,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll("[data-tp]").forEach(el => { el.placeholder = t(el.dataset.tp); });
-    $("hero-when").textContent = CONFIG.walk.when[lang] || t("tbc");
+    $("hero-when").textContent = CONFIG.walk.short[lang] || t("tbc");
     const w = CONFIG.walk.when[lang]; const el = $("w-when"); el.textContent = w || t("tbc"); el.classList.toggle("tbc", !w);
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     const cues = document.querySelectorAll(".cue"); if (cues[0]) cues[0].setAttribute("aria-label", t("toRoles")); if (cues[1]) cues[1].setAttribute("aria-label", t("toJoin"));
@@ -325,6 +328,10 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
   try{ const saved = JSON.parse(localStorage.getItem("wtc-roles") || "[]"); saved.forEach(id => { if (ROLES.some(r => r.id === id)) { picked.add(id); const b = document.querySelector(`.sign[data-id="${id}"]`); if (b) b.dataset.tip = Math.random() < .5 ? "red" : "blue"; } }); }catch(e){}
   applyLang();
 
+  $("nextbtn").addEventListener("click", () => {
+    $("nf").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center"});
+    setTimeout(() => $("nemail").focus({preventScroll: true}), 600);
+  });
   $("joinbtn").addEventListener("click", () => document.querySelector(".pick").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}));
 
   document.querySelectorAll(".cue").forEach(c => c.addEventListener("click", () => {
