@@ -189,6 +189,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     <form class="notify" id="nf" novalidate>
       <label for="nemail" data-t="nlabel">Can't make it, or is it full? Get the next date by email.</label>
       <div class="nrow">
+        <input id="ncompany" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <input id="nemail" type="email" autocomplete="email" data-tp="nph" placeholder="you@example.com" required>
         <button type="submit" id="nbtn" data-t="nbtn">Notify me</button>
       </div>
@@ -212,7 +213,6 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     stripeLink: "https://buy.stripe.com/eVq5kE6Ck0Ap05x5U7gbm00",
     email: "talkiewalkieclub@gmail.com",
     full: false,   // set to true when the walk is full: hides payment, keeps the email sign-up
-    listForm: "https://assets.mailerlite.com/jsonp/2851467/forms/206146898066671204/subscribe",
     walk: {
       when: { en: "Saturday 12 December, 14:00", de: "Samstag, 12. Dezember, 14:00" },
       short: { en: "Sat\u00a012\u00a0Dec · 14:00 · Zürich · CHF\u00a010", de: "Sa\u00a012.\u00a0Dez · 14:00 · Zürich · CHF\u00a010" },
@@ -358,11 +358,9 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     e.preventDefault();
     const em = $("nemail").value.trim(), msg = $("nmsg");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = t("eMail"); $("nemail").focus(); return; }
-    const fd = new FormData();
-    fd.append("fields[email]", em); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
     $("nbtn").disabled = true;
-    fetch(CONFIG.listForm, { method: "POST", body: fd, mode: "no-cors" })
-      .then(() => { msg.textContent = t("nok"); $("nemail").value = ""; })
+    fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, company: $("ncompany").value }) })
+      .then(r => { if (!r.ok) throw new Error(); msg.textContent = t("nok"); $("nemail").value = ""; })
       .catch(() => { msg.textContent = t("nerr"); })
       .finally(() => { $("nbtn").disabled = false; });
   });
