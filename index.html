@@ -58,7 +58,17 @@ html{scroll-snap-type:y mandatory}
 .dia p{margin:0}
 .dia .b{font-weight:500;font-size:26px;line-height:1.15}
 .dia .s{font-weight:400;font-size:18px;line-height:1.25;color:#333}
-@media(max-width:700px){.loc{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding:26px 18px 24px}.loc.bolts::before{left:14px}.dia{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;text-align:left}.dia.bolts::before{left:14px}}
+/* "How it works": a small white plate that opens like a folded info card */
+.how{justify-self:center;width:min(340px,calc(100% - 32px));background:#f7f7f5;color:#111;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);font-family:"Fira Sans Condensed",sans-serif}
+.how summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;min-height:62px;padding:18px 24px;font-size:19px;font-weight:500}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";font-weight:400;font-size:22px;line-height:1}
+.how[open] summary::after{content:"\2013"}
+.how summary:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.how ol{margin:0;padding:4px 26px 20px 46px;display:grid;gap:8px;font-size:16px;line-height:1.35;text-align:left}
+.how.bolts::before{left:calc(50% - 6px);top:6px;height:calc(100% - 12px)}
+.how summary{position:relative;z-index:1}
+@media(max-width:700px){.loc{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding:26px 18px 24px}.loc.bolts::before{left:14px}.dia{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;text-align:left}.dia.bolts::before{left:14px}.how{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px)}.how summary{justify-content:flex-start;padding-left:40px}.how ol{padding-left:58px}.how.bolts::before{left:14px}}
 </style>
 <header class="top">
   <div class="loc on-pole bolts" role="img" aria-label="Talkie Walkie Club, Zürich, 1 hour 30 minutes">
@@ -67,6 +77,16 @@ html{scroll-snap-type:y mandatory}
     <p class="alt">1 h 30 min</p>
   </div>
   <div class="dia on-pole bolts"><p class="b">Let's go for a walk.</p><p class="s">With people you haven't met yet.</p></div>
+  <details class="how on-pole bolts">
+    <summary>How it works</summary>
+    <ol>
+      <li>Pick the roles you'd feel comfortable in and sign up.</li>
+      <li>Once the group is full, I email everyone the meeting point and your role.</li>
+      <li>We meet, do a quick round of hellos, and walk through Zurich for about 1&nbsp;h&nbsp;30&nbsp;min.</li>
+      <li>Talk as much or as little as you like. The roles just give the conversation a start.</li>
+      <li>We finish somewhere you can grab a coffee if you feel like staying on.</li>
+    </ol>
+  </details>
   <button class="cue" type="button" data-to="pickh" aria-label="Scroll to the roles"><svg viewBox="0 0 145 230" aria-hidden="true"><polygon points="48,0 97,0 97,115 145,115 72.5,230 0,115 48,115" fill="#e5508f"/></svg></button>
 </header>
 
