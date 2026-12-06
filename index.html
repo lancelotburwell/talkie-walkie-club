@@ -160,14 +160,6 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     <p class="chosen" id="chosen">Pick the roles you'd feel comfortable in on the signpost.</p>
     <p class="rows"><span data-t="first">First walk</span><b id="w-when"></b><small data-t="mailnote">Once the group is full, I'll email the meeting point and final roles.</small></p>
     <form id="f" novalidate>
-      <div>
-        <label for="name" data-t="fname">First name</label>
-        <input id="name" name="name" type="text" autocomplete="given-name" required>
-      </div>
-      <div>
-        <label for="email" data-t="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-      </div>
       <p class="err" id="err" role="alert"></p>
       <button class="go" type="submit" data-t="pay">Continue to payment · CHF 10</button>
       <p class="small" data-t="fine">Full refund if the walk doesn't go ahead. I only use your details to organise the walk.</p>
@@ -314,25 +306,21 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
 
   $("f").addEventListener("submit", e => {
     e.preventDefault();
-    const name = $("name").value.trim();
-    const email = $("email").value.trim();
     const err = $("err");
     if (!picked.size) { err.textContent = t("eRole"); document.querySelector(".sign").focus(); return; }
     const roleIds = ROLES.filter(r => picked.has(r.id)).map(r => r.id);
     const roleNames = ROLES.filter(r => picked.has(r.id)).map(r => r.name).join(", ");
-    if (!name) { err.textContent = t("eName"); $("name").focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = t("eMail"); $("email").focus(); return; }
     err.textContent = "";
 
     if (CONFIG.stripeLink.startsWith("https://")) {
       // role + times go to Stripe as client_reference_id (letters, digits, - and _ only)
       const ref = ("roles_" + roleIds.join("-")).slice(0, 200);
       window.location.href = CONFIG.stripeLink + (CONFIG.stripeLink.includes("?") ? "&" : "?") +
-        "prefilled_email=" + encodeURIComponent(email) + "&client_reference_id=" + encodeURIComponent(ref) + (lang === "de" ? "&locale=de" : "");
+        "client_reference_id=" + encodeURIComponent(ref) + (lang === "de" ? "&locale=de" : "");
       return;
     }
 
-    const body = `Name: ${name}\nEmail: ${email}\nHappy with: ${roleNames}\nWalk: ${CONFIG.walk.when.en}`;
+    const body = `Happy with: ${roleNames}\nWalk: ${CONFIG.walk.when.en}`;
     $("summary").textContent = body;
     $("mailto").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Talkie Walkie Club sign-up") + "&body=" + encodeURIComponent(body);
     $("f").style.display = "none";
