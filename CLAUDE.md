@@ -1,0 +1,55 @@
+# Talkie Walkie Club
+
+Sign-up site for small group walks with strangers in Zürich, run by Lancelot Burwell.
+Live at https://talkiewalkie.club (Vercel, auto-deploys every push to `main`).
+
+## Files
+
+- `index.html` — the whole site: one page, inline CSS and JS, no build step.
+- `impressum.html` — legal notice (name, legal form, address, contact, short terms, privacy). Required by Swiss law (UWG Art. 3 lit. s) and for TWINT. Keep the full address and full name.
+- `walk.ics` — calendar file for the current walk ("Apple / Outlook" link).
+
+## Settings
+
+Everything that changes per walk is in `CONFIG` near the top of the `<script>` in `index.html`:
+
+- `stripeLink` — live Stripe Payment Link. The page appends `client_reference_id=roles_<ids>` (chosen roles) and `locale=de` for German.
+- `email` — contact address (talkiewalkieclub@gmail.com).
+- `listForm` — MailerLite embedded-form endpoint for the "Notify me" email field (reCAPTCHA and double opt-in are off on that form).
+- `full` — set to `true` when the walk is full: hides the payment button, shows "This walk is full", keeps the email field.
+- `walk.when`, `walk.short` — date texts (EN/DE).
+- `walk.start`, `walk.end` — UTC times for the Google Calendar link.
+
+## Checklist: new walk date
+
+1. `CONFIG.walk` (`when`, `short`, `start`, `end`). Zürich is UTC+1 in winter, UTC+2 in summer.
+2. `walk.ics`: `UID`, `DTSTART`, `DTEND` (UTC). Keep CRLF line endings.
+3. Confirmation deadline in the `T` translations (`s2`, `mailnote`, EN and DE), e.g. "by Friday 18:00".
+4. "Can't make Saturday?" in `nextd` (EN and DE) if the weekday changes.
+5. `<meta name="description">` and `og:description` in `<head>`.
+6. Set `full: false` again.
+7. Remind Lancelot to update the Stripe product name, the payment limit, and the "walk is full" message on the Payment Link.
+
+## Content and voice
+
+- First person singular ("I'll confirm…"), friendly, short. No "we/our".
+- Every user-facing string exists in English and German (`T.en`, `T.de`, applied via `data-t`). German uses "du" and Swiss spelling (no ß).
+- Roles: Wanderer, Navigator, Welcomer, Local, Newcomer. Names stay English in both languages. No Photographer (people shouldn't be photographed by strangers before saying hello).
+- Don't name the exact meeting place on the site; it's sent by email. Don't promise balanced groups.
+- Walk: about 1 hour, small groups of up to six, goes ahead with 3+, CHF 10, full refund if it doesn't go ahead.
+
+## Design
+
+The page is one Swiss hiking signpost, built after the ASTRA "Handbuch Signalisation Wanderwege" (2013):
+
+- One galvanised pole runs down the whole page (centre on desktop, left edge under 700 px). JS `fitPole()` trims it to start above the top plate and end under the sign-up plate.
+- White plates (location style) with two bolts on the pole: top "Zürich" plate, the invitation plate, "Which roles suit you?", and the sign-up plate.
+- Role signs: yellow RAL 1007 (`#f0a900`) arrow signs, proportions 615 × 150 mm, divider lines at 130 mm and before the 60 mm tip. A selected sign gets a white-red-white or white-blue-white tip (random).
+- Pink (`#e5508f`) for the "How it works" plate, the confirmation note and the painted down-arrows on the pole.
+- Fonts: Fira Sans Condensed (stand-in for ASTRA-Frutiger) and Barlow / Barlow Condensed.
+- Three full-screen sections with scroll snapping: invitation, roles, sign-up.
+- Lancelot dislikes over-designed changes: change only what's asked, keep the signage look real, no invented sign types.
+
+## Checking changes
+
+Open `index.html` locally in a browser, or check at 390 × 844 and 1280 × 800. Each section should fit one screen. Push to `main` to deploy.
