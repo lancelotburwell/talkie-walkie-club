@@ -8,7 +8,13 @@
 <meta property="og:title" content="Talkie Walkie Club · Zürich">
 <meta property="og:description" content="Fancy a walk with people you haven't met yet? First walk: Saturday 12 December, 14:00, Zürich. CHF 10.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://talkiewalkie.club/">
+<meta property="og:image" content="https://talkiewalkie.club/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://talkiewalkie.club/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -275,6 +281,14 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
   if (!T[lang]) lang = "en";
   const t = k => T[lang][k];
 
+  // where did they come from? links like talkiewalkie.club/?s=reddit
+  let src = "";
+  try {
+    const q = (new URLSearchParams(location.search).get("s") || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 16);
+    if (q) sessionStorage.setItem("twc-src", q);
+    src = q || sessionStorage.getItem("twc-src") || "";
+  } catch(e) {}
+
   const $ = id => document.getElementById(id);
 
   $("mail").textContent = CONFIG.email;
@@ -383,7 +397,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
 
     if (CONFIG.stripeLink.startsWith("https://")) {
       // role + times go to Stripe as client_reference_id (letters, digits, - and _ only)
-      const ref = ("roles_" + roleIds.join("-")).slice(0, 200);
+      const ref = ("roles_" + roleIds.join("-") + (src ? "_src_" + src : "")).slice(0, 200);
       window.location.href = CONFIG.stripeLink + (CONFIG.stripeLink.includes("?") ? "&" : "?") +
         "client_reference_id=" + encodeURIComponent(ref) + (lang === "de" ? "&locale=de" : "");
       return;
