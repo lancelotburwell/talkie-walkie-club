@@ -72,7 +72,7 @@ html{scroll-snap-type:y mandatory}
 .nextd:focus-visible{outline:3px solid #111}
 .joinb:focus-visible{outline:3px solid #111;outline-offset:3px}
 /* "How it works": a small white plate that opens like a folded info card */
-.how{justify-self:center;width:min(340px,calc(100% - 32px));background:#e5508f;color:#111;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);font-family:"Fira Sans Condensed",sans-serif}
+.how{justify-self:center;width:220px;transition:width .25s ease;background:#e5508f;color:#111;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);font-family:"Fira Sans Condensed",sans-serif}
 .how summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;min-height:62px;padding:18px 24px;font-size:19px;font-weight:500}
 .how summary::-webkit-details-marker{display:none}
 .how summary::after{content:"+";font-weight:400;font-size:22px;line-height:1}
@@ -81,7 +81,8 @@ html{scroll-snap-type:y mandatory}
 .how ol{margin:0;padding:4px 26px 20px 46px;display:grid;gap:8px;font-size:16px;line-height:1.35;text-align:left}
 .how.bolts::before{left:calc(50% - 6px);top:6px;height:calc(100% - 12px)}
 .how summary{position:relative;z-index:1}
-@media(max-width:700px){.loc{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding:26px 18px 24px}.loc.bolts::before{left:14px}.dia{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;text-align:left}.dia.bolts::before{left:14px}.how{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px)}.how summary{justify-content:flex-start;padding-left:40px}.how ol{padding-left:58px}.how.bolts::before{left:14px}}
+.how[open]{width:min(380px,calc(100% - 32px))}
+@media(max-width:700px){.loc{justify-self:start;margin-left:calc(var(--px) - 20px);width:min(310px,calc(100% - var(--px) + 8px));padding:20px 18px 18px 40px}.loc.bolts::before{left:14px}.dia{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;text-align:left}.dia.bolts::before{left:14px}.how{justify-self:start;margin-left:calc(var(--px) - 20px);width:210px}.how[open]{width:calc(100% - var(--px) + 8px)}.how summary{justify-content:flex-start;padding-left:40px}.how ol{padding-left:58px}.how.bolts::before{left:14px}}
 </style>
 <header class="top">
   <div class="loc on-pole bolts" role="img" aria-label="Talkie Walkie Club, Zürich, 1 hour">
@@ -126,7 +127,7 @@ html{scroll-snap-type:y mandatory}
 .sign:hover{filter:brightness(1.06)}
 .sign:focus-visible{outline:none;filter:brightness(1.1)}
 .sign:focus-visible b{text-decoration:underline 2px;text-underline-offset:4px}
-@media(max-width:700px){.post{--w:min(310px,calc(100% - 12px));--h:80px;--tip:40px}.plate{margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;justify-items:start;text-align:left}.plate.bolts::before{left:14px}.sign,.sign.l{margin-left:calc(var(--px) - 20px);padding:0 calc(var(--tip) + 10px) 0 34px;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}.sign.l.bolts::before{left:14px;right:auto}.sign.l::after{left:auto;right:0}.sign b{font-size:24px}.sign span{font-size:16px}}
+@media(max-width:700px){.post{--w:min(310px,calc(100% - 12px));--h:80px;--tip:40px}.plate{margin-left:calc(var(--px) - 20px);width:min(310px,calc(100% - var(--px) + 8px));padding-left:40px;justify-items:start;text-align:left}.plate.bolts::before{left:14px}.sign,.sign.l{margin-left:calc(var(--px) - 20px);padding:0 calc(var(--tip) + 10px) 0 34px;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}.sign.l.bolts::before{left:14px;right:auto}.sign.l::after{left:auto;right:0}.sign b{font-size:24px}.sign span{font-size:16px}}
 </style>
 <section class="pick" aria-labelledby="pickh">
   <div class="plate on-pole bolts"><b id="pickh" data-t="pick">Which roles suit you?</b><small data-t="pick2">Pick all you'd feel comfortable in</small></div>
