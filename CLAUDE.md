@@ -6,7 +6,7 @@ Live at https://talkiewalkie.club (Vercel, auto-deploys every push to `main`).
 ## Files
 
 - `index.html` — the whole site: one page, inline CSS and JS, no build step.
-- `impressum.html` — legal notice (name, legal form, address, contact, short terms, privacy). Required by Swiss law (UWG Art. 3 lit. s) and for TWINT. Keep the full address and full name.
+- `impressum.html` — legal notice (name, legal form, address, contact, short terms, privacy). Required by Swiss law (UWG Art. 3 lit. s) and for TWINT. Keep the full name. The house number was removed on purpose (Dec 2026, privacy); replace with a business (c/o) address once Lancelot has one.
 - `walk.ics` — calendar file for the current walk ("Apple / Outlook" link).
 - `og.png` — link preview image (1200 × 630), `favicon.svg` — tab icon.
 - Links with `?s=<channel>` (e.g. `?s=reddit`) add `_src_<channel>` to the Stripe client reference, to see where payers came from.
