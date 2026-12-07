@@ -8,6 +8,8 @@ Live at https://talkiewalkie.club (Vercel, auto-deploys every push to `main`).
 - `index.html` — the whole site: one page, inline CSS and JS, no build step.
 - `impressum.html` — legal notice (name, legal form, address, contact, short terms, privacy). Required by Swiss law (UWG Art. 3 lit. s) and for TWINT. Keep the full address and full name.
 - `walk.ics` — calendar file for the current walk ("Apple / Outlook" link).
+- `og.png` — link preview image (1200 × 630), `favicon.svg` — tab icon.
+- Links with `?s=<channel>` (e.g. `?s=reddit`) add `_src_<channel>` to the Stripe client reference, to see where payers came from.
 
 ## Settings
 
@@ -43,7 +45,8 @@ Everything that changes per walk is in `CONFIG` near the top of the `<script>` i
 The page is one Swiss hiking signpost, built after the ASTRA "Handbuch Signalisation Wanderwege" (2013):
 
 - One galvanised pole runs down the whole page (centre on desktop, left edge under 700 px). JS `fitPole()` trims it to start above the top plate and end under the sign-up plate.
-- White plates (location style) with two bolts on the pole: top "Zürich" plate, the invitation plate, "Which roles suit you?", and the sign-up plate.
+- Header: white plate "Talkie Walkie Club" (the "you are here" plate, always the club), then one yellow city arrow per city ("Zürich … 1 h", destination left, time right). New cities = new arrows under it; clicking an arrow scrolls to the roles.
+- Other white plates with two bolts on the pole: the invitation plate, "Which roles suit you?", and the sign-up plate.
 - Role signs: yellow RAL 1007 (`#f0a900`) arrow signs, proportions 615 × 150 mm, divider lines at 130 mm and before the 60 mm tip. A selected sign gets a white-red-white or white-blue-white tip (random).
 - Pink (`#e5508f`) for the "How it works" plate, the confirmation note and the painted down-arrows on the pole.
 - Fonts: Fira Sans Condensed (stand-in for ASTRA-Frutiger) and Barlow / Barlow Condensed.
