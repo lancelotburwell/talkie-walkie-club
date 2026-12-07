@@ -60,10 +60,19 @@ html{scroll-snap-type:y mandatory}
 <style>
 /* header: a white Standortfeld (no arrow) on the pole; the line beside it is plain text */
 .top{padding:44px 0 clamp(36px,5vw,60px);display:grid;gap:clamp(22px,3vw,34px)}
-.loc{justify-self:center;display:grid;justify-items:center;gap:6px;width:min(440px,calc(100% - 32px));padding:34px 24px 32px;background:#f7f7f5;color:#111;text-align:center;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06)}
+.loc{justify-self:center;display:grid;justify-items:center;gap:6px;width:min(440px,calc(100% - 32px));padding:26px 24px 24px;background:#f7f7f5;color:#111;text-align:center;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06)}
 .loc.bolts::before{left:calc(50% - 6px);top:10px;bottom:10px}
+.stack{display:grid;gap:8px}
+.loc h1{margin:0;font:500 clamp(32px,4.6vw,52px)/1.05 "Fira Sans Condensed",sans-serif}
+/* city direction sign: destination left, walking time right, like a real Wegweiser */
+.city{--w:min(352px,calc(50% + 6px));--tip:40px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:var(--w);height:76px;margin-left:calc(50% - 20px);padding:0 calc(var(--tip) + 14px) 0 40px;border:0;background:var(--y);color:#111;font-family:"Fira Sans Condensed",sans-serif;cursor:pointer;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}
+.city.bolts::before{left:14px;top:12px;bottom:12px}
+.city b{font-weight:500;font-size:30px}
+.city em{font-style:normal;font-size:24px}
+.city:hover{filter:brightness(1.06)}
+.city:focus-visible{outline:none;filter:brightness(1.1)}
+.city:focus-visible b{text-decoration:underline 2px;text-underline-offset:4px}
 .loc .mark{margin:0;font:300 clamp(14px,1.8vw,18px)/1 "Fira Sans Condensed",sans-serif;letter-spacing:.3em;text-transform:uppercase}
-.loc h1{margin:0;font:500 clamp(54px,8vw,96px)/1 "Fira Sans Condensed",sans-serif}
 .loc .alt{margin:0;font:400 clamp(22px,2.6vw,30px)/1 "Fira Sans Condensed",sans-serif}
 /* second white plate on the pole, same family as the location plate */
 .dia{justify-self:center;display:grid;gap:4px;width:min(380px,calc(100% - 32px));padding:22px 24px 20px;background:#f7f7f5;color:#111;text-align:center;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);font-family:"Fira Sans Condensed",sans-serif}
@@ -90,13 +99,12 @@ html{scroll-snap-type:y mandatory}
 .how.bolts::before{left:calc(50% - 6px);top:6px;height:calc(100% - 12px)}
 .how summary{position:relative;z-index:1}
 .how[open]{width:min(380px,calc(100% - 32px))}
-@media(max-width:700px){.loc{justify-self:start;margin-left:calc(var(--px) - 20px);width:min(310px,calc(100% - var(--px) + 8px));padding:20px 18px 18px 40px}.loc.bolts::before{left:14px}.dia{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;text-align:left}.dia.bolts::before{left:14px}.how{justify-self:start;margin-left:calc(var(--px) - 20px);width:210px}.how[open]{width:calc(100% - var(--px) + 8px)}.how summary{justify-content:flex-start;padding-left:40px}.how ol{padding-left:58px}.how.bolts::before{left:14px}}
+@media(max-width:700px){.loc{justify-self:start;margin-left:calc(var(--px) - 20px);width:min(310px,calc(100% - var(--px) + 8px));padding:18px 18px 16px 40px;justify-items:start}.city{--w:min(310px,calc(100% - 12px));margin-left:calc(var(--px) - 20px);height:68px}.city b{font-size:26px}.city em{font-size:21px}.loc.bolts::before{left:14px}.dia{justify-self:start;margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;text-align:left}.dia.bolts::before{left:14px}.how{justify-self:start;margin-left:calc(var(--px) - 20px);width:210px}.how[open]{width:calc(100% - var(--px) + 8px)}.how summary{justify-content:flex-start;padding-left:40px}.how ol{padding-left:58px}.how.bolts::before{left:14px}}
 </style>
 <header class="top">
-  <div class="loc on-pole bolts" role="img" aria-label="Talkie Walkie Club, Zürich, 1 hour">
-    <p class="mark">Talkie Walkie Club</p>
-    <h1>Zürich</h1>
-    <p class="alt">1 h</p>
+  <div class="stack">
+    <div class="loc on-pole bolts"><h1>Talkie Walkie Club</h1></div>
+    <button class="city on-pole bolts" type="button" id="city-zh" aria-label="Zürich, 1 hour"><b>Zürich</b><em>1 h</em></button>
   </div>
   <div class="dia on-pole bolts"><p class="b" data-t="h1">Fancy a walk?</p><p class="s" data-t="h2">With people you haven't met yet.</p>
     <div class="when"><p class="wd" id="hero-when"></p><button class="joinb" type="button" id="joinbtn" data-t="joinbtn">Join the walk</button>
@@ -350,6 +358,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     $("nf").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center"});
     setTimeout(() => $("nemail").focus({preventScroll: true}), 600);
   });
+  $("city-zh").addEventListener("click", () => document.querySelector(".pick").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}));
   $("joinbtn").addEventListener("click", () => document.querySelector(".pick").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}));
 
   document.querySelectorAll(".cue").forEach(c => c.addEventListener("click", () => {
