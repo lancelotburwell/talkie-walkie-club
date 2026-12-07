@@ -126,7 +126,7 @@ html{scroll-snap-type:y mandatory}
 .sign:hover{filter:brightness(1.06)}
 .sign:focus-visible{outline:none;filter:brightness(1.1)}
 .sign:focus-visible b{text-decoration:underline 2px;text-underline-offset:4px}
-@media(max-width:700px){.post{--w:calc(100% - 12px);--h:80px;--tip:40px}.plate{margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;justify-items:start;text-align:left}.plate.bolts::before{left:14px}.sign,.sign.l{margin-left:calc(var(--px) - 20px);padding:0 calc(var(--tip) + 10px) 0 34px;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}.sign.l.bolts::before{left:14px;right:auto}.sign.l::after{left:auto;right:0}.sign b{font-size:24px}.sign span{font-size:16px}}
+@media(max-width:700px){.post{--w:min(310px,calc(100% - 12px));--h:80px;--tip:40px}.plate{margin-left:calc(var(--px) - 20px);width:calc(100% - var(--px) + 8px);padding-left:40px;justify-items:start;text-align:left}.plate.bolts::before{left:14px}.sign,.sign.l{margin-left:calc(var(--px) - 20px);padding:0 calc(var(--tip) + 10px) 0 34px;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}.sign.l.bolts::before{left:14px;right:auto}.sign.l::after{left:auto;right:0}.sign b{font-size:24px}.sign span{font-size:16px}}
 </style>
 <section class="pick" aria-labelledby="pickh">
   <div class="plate on-pole bolts"><b id="pickh" data-t="pick">Which roles suit you?</b><small data-t="pick2">Pick all you'd feel comfortable in</small></div>
@@ -238,7 +238,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
       s4: "Bad weather? I move the walk or refund you.",
       pick: "Which roles suit you?", pick2: "Pick all you'd feel comfortable in",
       navigator: "Keeps us heading the right way", welcomer: "Kicks off the round of hellos", local: "Shows us one thing they like",
-      newcomer: "New in town, full of questions", photographer: "Takes a few photos along the way", wanderer: "Just here for the walk and the chat",
+      newcomer: "New in town, full of questions", photographer: "Takes a few photos along the way", wanderer: "Here for the walk and the chat",
       joinbtn: "Join the walk", nextd: "Can't make Saturday? Get the next date",
       signup: "Sign up", first: "First walk", mailnote: "I'll confirm by Friday 18:00 and email the exact meeting point.",
       fname: "First name", email: "Email", pay: "Continue to payment · CHF 10",
@@ -256,7 +256,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
       s4: "Schlechtes Wetter? Ich verschiebe oder erstatte dir das Geld.",
       pick: "Welche Rollen passen zu dir?", pick2: "Wähle alle, bei denen du dich wohlfühlst",
       navigator: "Hält uns auf Kurs", welcomer: "Startet die Vorstellungsrunde", local: "Zeigt uns etwas, das er/sie mag",
-      newcomer: "Neu hier, voller Fragen", photographer: "Macht unterwegs ein paar Fotos", wanderer: "Einfach dabei, zum Laufen und Plaudern",
+      newcomer: "Neu hier, voller Fragen", photographer: "Macht unterwegs ein paar Fotos", wanderer: "Nur zum Laufen und Plaudern",
       joinbtn: "Mitkommen", nextd: "Samstag geht nicht? Nächsten Termin erfahren",
       signup: "Anmelden", first: "Erster Spaziergang", mailnote: "Ich bestätige bis Freitag 18:00 und schicke den genauen Treffpunkt per E-Mail.",
       fname: "Vorname", email: "E-Mail", pay: "Weiter zur Zahlung · CHF 10",
