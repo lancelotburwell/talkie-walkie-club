@@ -44,7 +44,7 @@ Everything that changes per walk is in `CONFIG` near the top of the `<script>` i
 
 The page is one Swiss hiking signpost, built after the ASTRA "Handbuch Signalisation Wanderwege" (2013):
 
-- One galvanised pole runs down the whole page (centre on desktop, left edge under 700 px). JS `fitPole()` trims it to start above the top plate and end under the sign-up plate.
+- One galvanised pole runs down the middle of the page on every screen size; signs branch left and right (under 700 px signs are `calc(50% + 14px)` wide with smaller text). JS `fitPole()` trims it to start above the top plate and end under the sign-up plate.
 - Header: white plate "Talkie Walkie Club" (the "you are here" plate, always the club), then one yellow city arrow per city ("Zürich … 1 h", destination left, time right). New cities = new arrows under it; clicking an arrow scrolls to the roles.
 - Other white plates with two bolts on the pole: the invitation plate, "Which roles suit you?", and the sign-up plate.
 - Role signs: yellow RAL 1007 (`#f0a900`) arrow signs, proportions 615 × 150 mm, divider lines at 130 mm and before the 60 mm tip. A selected sign gets a white-red-white tip (Wanderer, Local, Newcomer) or white-blue-white tip (Navigator, Welcomer), set by `tip` in `ROLES`.
