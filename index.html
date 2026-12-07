@@ -238,12 +238,13 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     }
   };
 
-  const ROLES = [
-    {id:"wanderer", name:"Wanderer", dir:"r"},
-    {id:"navigator", name:"Navigator", dir:"r"},
-    {id:"welcomer", name:"Welcomer", dir:"r"},
-    {id:"local", name:"Local", dir:"l"},
-    {id:"newcomer", name:"Newcomer", dir:"l"}
+  const tipOf = id => (ROLES.find(r => r.id === id) || {}).tip || "red";
+const ROLES = [
+    {id:"wanderer", name:"Wanderer", dir:"r", tip:"red"},
+    {id:"navigator", name:"Navigator", dir:"r", tip:"blue"},
+    {id:"welcomer", name:"Welcomer", dir:"r", tip:"blue"},
+    {id:"local", name:"Local", dir:"l", tip:"red"},
+    {id:"newcomer", name:"Newcomer", dir:"l", tip:"red"}
   ];
 
   const T = {
@@ -345,15 +346,15 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     const b = e.target.closest(".sign"); if (!b) return;
     const id = b.dataset.id;
     if (picked.has(id)) picked.delete(id);
-    else { picked.add(id); b.dataset.tip = Math.random() < .5 ? "red" : "blue"; }
+    else { picked.add(id); b.dataset.tip = tipOf(id); }
     $("err").textContent = "";
     render();
 
   });
 
-  try{ const saved = JSON.parse(localStorage.getItem("wtc-roles") || "[]"); saved.forEach(id => { if (ROLES.some(r => r.id === id)) { picked.add(id); const b = document.querySelector(`.sign[data-id="${id}"]`); if (b) b.dataset.tip = Math.random() < .5 ? "red" : "blue"; } }); }catch(e){}
+  try{ const saved = JSON.parse(localStorage.getItem("wtc-roles") || "[]"); saved.forEach(id => { if (ROLES.some(r => r.id === id)) { picked.add(id); const b = document.querySelector(`.sign[data-id="${id}"]`); if (b) b.dataset.tip = tipOf(id); } }); }catch(e){}
   // Wanderer is pre-selected so anyone can book straight away
-  if (!picked.size) { picked.add("wanderer"); const w = document.querySelector('.sign[data-id="wanderer"]'); if (w) w.dataset.tip = Math.random() < .5 ? "red" : "blue"; }
+  if (!picked.size) { picked.add("wanderer"); const w = document.querySelector('.sign[data-id="wanderer"]'); if (w) w.dataset.tip = tipOf("wanderer"); }
   applyLang();
 
   $("nextbtn").addEventListener("click", () => {

@@ -47,7 +47,7 @@ The page is one Swiss hiking signpost, built after the ASTRA "Handbuch Signalisa
 - One galvanised pole runs down the whole page (centre on desktop, left edge under 700 px). JS `fitPole()` trims it to start above the top plate and end under the sign-up plate.
 - Header: white plate "Talkie Walkie Club" (the "you are here" plate, always the club), then one yellow city arrow per city ("Zürich … 1 h", destination left, time right). New cities = new arrows under it; clicking an arrow scrolls to the roles.
 - Other white plates with two bolts on the pole: the invitation plate, "Which roles suit you?", and the sign-up plate.
-- Role signs: yellow RAL 1007 (`#f0a900`) arrow signs, proportions 615 × 150 mm, divider lines at 130 mm and before the 60 mm tip. A selected sign gets a white-red-white or white-blue-white tip (random).
+- Role signs: yellow RAL 1007 (`#f0a900`) arrow signs, proportions 615 × 150 mm, divider lines at 130 mm and before the 60 mm tip. A selected sign gets a white-red-white tip (Wanderer, Local, Newcomer) or white-blue-white tip (Navigator, Welcomer), set by `tip` in `ROLES`.
 - Pink (`#e5508f`) for the "How it works" plate, the confirmation note and the painted down-arrows on the pole.
 - Fonts: Fira Sans Condensed (stand-in for ASTRA-Frutiger) and Barlow / Barlow Condensed.
 - Three full-screen sections with scroll snapping: invitation, roles, sign-up.
