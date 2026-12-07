@@ -352,6 +352,8 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
   });
 
   try{ const saved = JSON.parse(localStorage.getItem("wtc-roles") || "[]"); saved.forEach(id => { if (ROLES.some(r => r.id === id)) { picked.add(id); const b = document.querySelector(`.sign[data-id="${id}"]`); if (b) b.dataset.tip = Math.random() < .5 ? "red" : "blue"; } }); }catch(e){}
+  // Wanderer is pre-selected so anyone can book straight away
+  if (!picked.size) { picked.add("wanderer"); const w = document.querySelector('.sign[data-id="wanderer"]'); if (w) w.dataset.tip = Math.random() < .5 ? "red" : "blue"; }
   applyLang();
 
   $("nextbtn").addEventListener("click", () => {
