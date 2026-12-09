@@ -29,7 +29,7 @@ Everything that changes per walk is in `CONFIG` near the top of the `<script>` i
 3. Confirmation deadline in `mailnote` (EN and DE), e.g. "by Friday 18:00". The How steps just say "the night before".
 4. "Can't make Saturday?" in `nextd` (EN and DE) if the weekday changes.
 5. `<meta name="description">` and `og:description` in `<head>`.
-6. Set `full: false` again.
+6. Set `full: false` again. Update `CONFIG.walk.id`, the sign-up email in MailerLite, and add a segment for the new walk.
 7. Remind Lancelot to update the Stripe product name, the payment limit, and the "walk is full" message on the Payment Link.
 
 ## Content and voice
@@ -63,3 +63,12 @@ Open `index.html` locally in a browser, or check at 390 × 844 and 1280 × 800. 
 
 - `git pull` first (work also happens elsewhere), then edit, commit and push to `main` straight away. Don't ask before pushing.
 - Keep checks quick: one phone + desktop look when layout changes. Never commit the ASTRA handbook PDF.
+
+## Sign-up and emails (MailerLite, since 9 Dec 2026)
+
+- The first walk is free. Sign-up (first name, email) and "notify me" both post to the MailerLite form "stay posted" (`CONFIG.listForm`, double opt-in off), which adds people to the group "walk updates".
+- Fields sent: `name`, `roles` (picked role names), `language` (`en`/`de`, from the site language), `walk` (`CONFIG.walk.id`, only on sign-up).
+- Automation "welcome emails (sign-up / notify me, en / de)": walk set means sign-up confirmation, otherwise notify-me thanks; each in the subscriber's language. The sign-up email names the date (Saturday 12 December, 14:00): change it in MailerLite for a new walk.
+- Segment "first walk sign-ups (12 dec)" lists sign-ups (walk = 2026-12-12). Count sign-ups there; there is no automatic cap at 6.
+- The paid Stripe version is saved as git tag `stripe-version`.
+- Claude can reach MailerLite through the MailerLite connector.
