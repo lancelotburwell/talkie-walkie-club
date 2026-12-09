@@ -216,7 +216,6 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
       <div><label for="fname" data-t="fname">First name</label><input id="fname" type="text" autocomplete="given-name" required></div>
       <div><label for="femail" data-t="email">Email</label><input id="femail" type="email" autocomplete="email" required></div>
       <button class="go" type="submit" id="fbtn" data-t="pay">Count me in</button>
-      <p class="small" data-t="fine">The first walk is free.</p>
     </form>
     <p class="full" id="full" data-t="full" hidden></p>
     <form class="notify" id="nf" novalidate>
@@ -274,7 +273,7 @@ const ROLES = [
       joinbtn: "Join the walk", nextd: "Can't make Saturday? Get the next date",
       signup: "Sign up", first: "First walk", mailnote: "I'll confirm by Friday 18:00 and email the exact meeting point.",
       fname: "First name", email: "Email", pay: "Count me in",
-      fine: "The first walk is free.",
+     
       none: "Pick the roles you'd feel comfortable in on the signpost.", some: "You'd be comfortable as: ",
       eRole: "Pick at least one role on the signpost.", eName: "Add your first name.", eMail: "That email doesn't look right.",
       almost: "You're in!", nopay: "Check your inbox: a confirmation email is on its way.", eSend: "That didn't work. Try again, or email me.",
@@ -292,7 +291,6 @@ const ROLES = [
       joinbtn: "Mitkommen", nextd: "Samstag geht nicht? Nächsten Termin erfahren",
       signup: "Anmelden", first: "Erster Spaziergang", mailnote: "Ich bestätige bis Freitag 18:00 und schicke den genauen Treffpunkt per E-Mail.",
       fname: "Vorname", email: "E-Mail", pay: "Ich bin dabei",
-      fine: "Der erste Spaziergang ist gratis.",
       none: "Wähle oben die Rollen, bei denen du dich wohlfühlst.", some: "Passt für dich: ",
       eRole: "Wähle mindestens eine Rolle.", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",
       almost: "Du bist dabei!", nopay: "Schau in dein Postfach: eine Bestätigung ist unterwegs.", eSend: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.",
