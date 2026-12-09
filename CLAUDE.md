@@ -27,7 +27,7 @@ Everything that changes per walk is in `CONFIG` near the top of the `<script>` i
 1. `CONFIG.walk` (`when`, `short`, `start`, `end`). Zürich is UTC+1 in winter, UTC+2 in summer.
 2. `walk.ics`: `UID`, `DTSTART`, `DTEND` (UTC). Keep CRLF line endings.
 3. Confirmation deadline in `mailnote` (EN and DE), e.g. "by Friday 18:00". The How steps just say "the night before".
-4. "Can't make Saturday?" in `nextd` (EN and DE) if the weekday changes.
+4. "Can't make Saturday?" in `nextd` (EN and DE, unused key) if the weekday changes.
 5. `<meta name="description">` and `og:description` in `<head>`.
 6. Set `full: false` again. Update `CONFIG.walk.id`, the sign-up email in MailerLite, and add a segment for the new walk.
 7. Remind Lancelot to update the Stripe product name, the payment limit, and the "walk is full" message on the Payment Link.
@@ -66,7 +66,7 @@ Open `index.html` locally in a browser, or check at 390 × 844 and 1280 × 800. 
 
 ## Sign-up and emails (MailerLite, since 9 Dec 2026)
 
-- The first walk is free. One form (first name, email) with two buttons: "count me in" and "can't make saturday? just tell me the next date".
+- The first walk is free. One form (first name, email) with two buttons: "count me in" and "i can't make it, i'd love to join the next one".
 - Both go to `api/signup.js` (Vercel function, env vars `MAILERLITE_API_KEY` and `NTFY_TOPIC` set in Vercel). If the function answers 503 (no key) the page falls back to the MailerLite form "stay posted" (`CONFIG.listForm`).
 - Limit: `CAP = 8` in `api/signup.js`. The first 8 go to group "12 dec: in", later ones to "12 dec: waitlist"; everyone also joins "walk updates". When full, the page shows "this walk is full" and the button becomes "put me on the waitlist".
 - Fields: `name`, `roles`, `language` (`en`/`de`), `walk` (`2026-12-12`, or `2026-12-12 waitlist`).
