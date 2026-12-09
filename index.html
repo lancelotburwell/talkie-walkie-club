@@ -60,7 +60,7 @@ html{scroll-snap-type:y mandatory}
 <style>
 /* header: a white Standortfeld (no arrow) on the pole; the line beside it is plain text */
 .top{padding:44px 0 clamp(36px,5vw,60px);display:grid;gap:clamp(22px,3vw,34px)}
-.loc{justify-self:center;display:grid;justify-items:center;gap:6px;width:min(440px,calc(100% - 32px));padding:26px 24px 24px;background:#f7f7f5;color:#111;text-align:center;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06)}
+.loc{justify-self:center;display:grid;justify-items:center;gap:6px;width:min(380px,calc(100% - 32px));padding:26px 24px 24px;background:#f7f7f5;color:#111;text-align:center;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06)}
 .loc.bolts::before{left:calc(50% - 6px);top:10px;bottom:10px}
 .stack{display:grid;gap:8px}
 .loc h1{margin:0;font:500 clamp(24px,3vw,34px)/1.1 "Fira Sans Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
@@ -88,20 +88,17 @@ html{scroll-snap-type:y mandatory}
 .nextd{margin-top:2px;min-height:40px;border:0;background:none;color:#333;font:400 15px/1.2 "Fira Sans Condensed",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .nextd:focus-visible{outline:3px solid #111}
 .joinb:focus-visible{outline:3px solid #111;outline-offset:3px}
-/* "How" and "Why": two small pink plates either side of the pole; the open one's text drops down full width below */
-.hw{justify-self:center;width:min(380px,calc(100% - 32px));display:grid;grid-template-columns:1fr 1fr;gap:6px}
+/* "How" and "Why": one pink strip on the pole, bolts in the middle; the open one's text drops down full width below */
+.hw{justify-self:center;width:min(380px,calc(100% - 32px));display:grid;gap:6px}
 .how{position:relative;background:#e5508f;color:#111;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);font-family:"Fira Sans Condensed",sans-serif}
-.hw>button{border:0;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;min-height:62px;padding:18px 24px;font-size:19px;font-weight:500}
-.hw>button::after{content:"+";font-weight:400;font-size:22px;line-height:1}
-.hw>button[aria-expanded=true]::after{content:"–"}
-.hw>button:focus-visible{outline:3px solid #111;outline-offset:2px}
-.hw>.panel{grid-column:1/-1}
+.strip{display:grid;grid-template-columns:1fr 1fr}
+.strip button{border:0;background:none;color:#111;font-family:inherit;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;min-height:62px;padding:18px 24px;font-size:19px;font-weight:500}
+.strip button::after{content:"+";font-weight:400;font-size:22px;line-height:1}
+.strip button[aria-expanded=true]::after{content:"–"}
+.strip button:focus-visible{outline:3px solid #111;outline-offset:-3px}
 .how ol{margin:0;padding:20px 26px 20px 46px;display:grid;gap:8px;font-size:16px;line-height:1.35;text-align:left}
 .how p{margin:0;padding:20px 26px;font-size:16px;line-height:1.35;text-align:left}
-.how.bolts::before{top:6px;height:calc(100% - 12px)}
-.hw>button:first-child.bolts::before{right:6px}
-.hw>button:nth-child(2).bolts::before{left:6px}
-.hw>.panel.bolts::before{left:calc(50% - 6px)}
+.how.bolts::before{left:calc(50% - 6px);top:6px;height:calc(100% - 12px)}
 @media(max-width:700px){.city{--w:calc(50% + 14px);--tip:32px;height:68px;padding:0 calc(var(--tip) + 8px) 0 36px}.city b{font-size:25px}.city em{font-size:20px}}
 </style>
 <header class="top">
@@ -112,8 +109,10 @@ html{scroll-snap-type:y mandatory}
   <div class="dia on-pole bolts"><p class="b" data-t="h1">Fancy a walk?</p><p class="s" data-t="h2">With a small group you haven't met yet.</p>
     <button class="joinb" type="button" id="joinbtn" data-t="joinbtn">Join the walk</button></div>
   <div class="hw on-pole">
-    <button class="how bolts" type="button" aria-expanded="false" aria-controls="p-how" data-t="how">How</button>
-    <button class="how bolts" type="button" aria-expanded="false" aria-controls="p-why" data-t="why">Why</button>
+    <div class="strip how bolts">
+      <button type="button" aria-expanded="false" aria-controls="p-how" data-t="how">How</button>
+      <button type="button" aria-expanded="false" aria-controls="p-why" data-t="why">Why</button>
+    </div>
     <div class="how panel bolts" id="p-how" hidden>
       <ol>
         <li data-t="s1"></li>
@@ -364,7 +363,7 @@ const ROLES = [
 
   $("city-zh").addEventListener("click", () => document.querySelector(".pick").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}));
   // How / Why: one open at a time; clicking the open one closes it
-  const hwBtns = document.querySelectorAll(".hw>button");
+  const hwBtns = document.querySelectorAll(".strip button");
   hwBtns.forEach(b => b.addEventListener("click", () => {
     const open = b.getAttribute("aria-expanded") !== "true";
     hwBtns.forEach(o => { const on = o === b && open; o.setAttribute("aria-expanded", String(on)); $(o.getAttribute("aria-controls")).hidden = !on; });
