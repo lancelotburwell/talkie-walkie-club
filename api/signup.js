@@ -16,6 +16,19 @@ const GROUP_WAIT = "206343642605946775";    // 12 dec: waitlist
 
 const API = "https://connect.mailerlite.com/api";
 
+// Optional: push message to Lancelot's phone (ntfy app) for each sign-up.
+// NTFY_TOPIC is set in Vercel, not here, so nobody else can read the topic.
+async function notify(title, message) {
+  if (!process.env.NTFY_TOPIC) return;
+  try {
+    await fetch("https://ntfy.sh/" + process.env.NTFY_TOPIC, {
+      method: "POST",
+      headers: { Title: title, Tags: "walking" },
+      body: message,
+    });
+  } catch (e) {}
+}
+
 async function ml(path, options = {}) {
   const r = await fetch(API + path, {
     ...options,
@@ -66,6 +79,7 @@ module.exports = async (req, res) => {
       if (name) fields.name = name;
       const r = await ml("/subscribers", { method: "POST", body: JSON.stringify({ email, fields, groups: [GROUP_UPDATES] }) });
       if (!r.ok) throw new Error("next failed: " + r.status);
+      await notify("next date list", (name || "someone") + " wants to hear about the next walk");
       return res.status(200).json({ ok: true, status: "next" });
     }
 
@@ -82,6 +96,12 @@ module.exports = async (req, res) => {
       body: JSON.stringify({ email, fields, groups: [GROUP_UPDATES, status === "in" ? GROUP_IN : GROUP_WAIT] }),
     });
     if (!r.ok) throw new Error("join failed: " + r.status);
+    if (status === "in") {
+      const n = await countIn().catch(() => null);
+      await notify("new sign-up", name + " is in" + (n ? " (" + n + " of " + CAP + ")" : "") + (roles ? " - " + roles : ""));
+    } else {
+      await notify("waitlist", name + " is on the waitlist" + (roles ? " - " + roles : ""));
+    }
     return res.status(200).json({ ok: true, status });
   } catch (e) {
     console.error(e);
