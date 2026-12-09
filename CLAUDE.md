@@ -26,7 +26,7 @@ Everything that changes per walk is in `CONFIG` near the top of the `<script>` i
 
 1. `CONFIG.walk` (`when`, `short`, `start`, `end`). Zürich is UTC+1 in winter, UTC+2 in summer.
 2. `walk.ics`: `UID`, `DTSTART`, `DTEND` (UTC). Keep CRLF line endings.
-3. Confirmation deadline in the `T` translations (`s2`, `mailnote`, EN and DE), e.g. "by Friday 18:00".
+3. Confirmation deadline in `mailnote` (EN and DE), e.g. "by Friday 18:00". The How steps just say "the night before".
 4. "Can't make Saturday?" in `nextd` (EN and DE) if the weekday changes.
 5. `<meta name="description">` and `og:description` in `<head>`.
 6. Set `full: false` again.
