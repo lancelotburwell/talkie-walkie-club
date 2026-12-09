@@ -6,7 +6,7 @@
 <title>Talkie Walkie Club</title>
 <meta name="description" content="Fancy a walk with people you haven't met yet? Small group walks in Zürich, about an hour. First walk Saturday 12 December, 14:00.">
 <meta property="og:title" content="Talkie Walkie Club · Zürich">
-<meta property="og:description" content="Fancy a walk with people you haven't met yet? First walk: Saturday 12 December, 14:00, Zürich. CHF 10.">
+<meta property="og:description" content="Fancy a walk with people you haven't met yet? First walk: Saturday 12 December, 14:00, Zürich. Free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://talkiewalkie.club/">
 <meta property="og:image" content="https://talkiewalkie.club/og.png?v=2">
@@ -213,8 +213,10 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     <p class="rows"><span data-t="first">First walk</span><b id="w-when"></b><span class="cal"><a href="walk.ics" id="cal-ics" data-t="calApple">Apple / Outlook</a><span aria-hidden="true"> · </span><a id="cal-g" target="_blank" rel="noopener">Google Calendar</a></span><small data-t="mailnote"></small></p>
     <form id="f" novalidate>
       <p class="err" id="err" role="alert"></p>
-      <button class="go" type="submit" data-t="pay">Continue to payment · CHF 10</button>
-      <p class="small" data-t="fine">Coffee included. Full refund if it doesn't go ahead.</p>
+      <div><label for="fname" data-t="fname">First name</label><input id="fname" type="text" autocomplete="given-name" required></div>
+      <div><label for="femail" data-t="email">Email</label><input id="femail" type="email" autocomplete="email" required></div>
+      <button class="go" type="submit" id="fbtn" data-t="pay">Count me in</button>
+      <p class="small" data-t="fine">The first walk is free.</p>
     </form>
     <p class="full" id="full" data-t="full" hidden></p>
     <form class="notify" id="nf" novalidate>
@@ -227,10 +229,8 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
       <p class="nmsg" id="nmsg" role="status"></p>
     </form>
     <div class="done" id="done" role="status">
-      <h3 data-t="almost">Almost there</h3>
-      <p><span data-t="nopay">Online payment isn't switched on yet. Send this to</span> <span id="mail"></span>:</p>
-      <div class="box" id="summary"></div>
-      <p><a id="mailto" href="#" data-t="openmail">Open in your email app</a></p>
+      <h3 data-t="almost">You're in!</h3>
+      <p data-t="nopay">Check your inbox: a confirmation email is on its way.</p>
     </div>
     <p class="contact"><span id="foot"></span> · <a href="impressum.html" data-t="legal">Legal notice &amp; privacy</a></p>
   </div>
@@ -241,13 +241,13 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
 {
   // Settings: paste your Stripe Payment Link and email here.
   const CONFIG = {
-    stripeLink: "https://buy.stripe.com/eVq5kE6Ck0Ap05x5U7gbm00",
     email: "talkiewalkieclub@gmail.com",
     listForm: "https://assets.mailerlite.com/jsonp/2851467/forms/206146898066671204/subscribe",
     full: false,   // set to true when the walk is full: hides payment, keeps the email sign-up
     walk: {
       when: { en: "Saturday 12 December, 14:00", de: "Samstag, 12. Dezember, 14:00" },
-      short: { en: "Sat\u00a012\u00a0Dec · 14:00 · Zürich · CHF\u00a010", de: "Sa\u00a012.\u00a0Dez · 14:00 · Zürich · CHF\u00a010" },
+      id: "2026-12-12",   // sent to MailerLite as the "walk" field; marks a sign-up so the welcome email confirms the walk
+      short: { en: "Sat\u00a012\u00a0Dec · 14:00 · Zürich · free", de: "Sa\u00a012.\u00a0Dez · 14:00 · Zürich · gratis" },
       start: "20261212T130000Z", end: "20261212T140000Z"   // UTC, for the calendar links
     }
   };
@@ -273,11 +273,11 @@ const ROLES = [
       newcomer: "New in town, full of questions", photographer: "Takes a few photos along the way", wanderer: "Here for the walk and the chat",
       joinbtn: "Join the walk", nextd: "Can't make Saturday? Get the next date",
       signup: "Sign up", first: "First walk", mailnote: "I'll confirm by Friday 18:00 and email the exact meeting point.",
-      fname: "First name", email: "Email", pay: "Continue to payment · CHF 10",
-      fine: "Coffee included. Full refund if it doesn't go ahead.",
+      fname: "First name", email: "Email", pay: "Count me in",
+      fine: "The first walk is free.",
       none: "Pick the roles you'd feel comfortable in on the signpost.", some: "You'd be comfortable as: ",
       eRole: "Pick at least one role on the signpost.", eName: "Add your first name.", eMail: "That email doesn't look right.",
-      almost: "Almost there", nopay: "Online payment isn't switched on yet. Send this to", openmail: "Open in your email app",
+      almost: "You're in!", nopay: "Check your inbox: a confirmation email is on its way.", eSend: "That didn't work. Try again, or email me.",
       tbc: "Date to come", legal: "Legal notice & privacy", nlabel: "Can't make it, or is it full? Get the next date by email.", nbtn: "Notify me", nph: "you@example.com", nok: "Thanks! I'll let you know about the next walk.", nerr: "That didn't work. Try again, or email me.", full: "This walk is full. Leave your email below for the next one.", calApple: "Apple / Outlook", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
     },
     de: {
@@ -291,11 +291,11 @@ const ROLES = [
       newcomer: "Neu hier, voller Fragen", photographer: "Macht unterwegs ein paar Fotos", wanderer: "Nur zum Laufen und Plaudern",
       joinbtn: "Mitkommen", nextd: "Samstag geht nicht? Nächsten Termin erfahren",
       signup: "Anmelden", first: "Erster Spaziergang", mailnote: "Ich bestätige bis Freitag 18:00 und schicke den genauen Treffpunkt per E-Mail.",
-      fname: "Vorname", email: "E-Mail", pay: "Weiter zur Zahlung · CHF 10",
-      fine: "Kaffee inbegriffen. Geld zurück, falls er nicht stattfindet.",
+      fname: "Vorname", email: "E-Mail", pay: "Ich bin dabei",
+      fine: "Der erste Spaziergang ist gratis.",
       none: "Wähle oben die Rollen, bei denen du dich wohlfühlst.", some: "Passt für dich: ",
       eRole: "Wähle mindestens eine Rolle.", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",
-      almost: "Fast geschafft", nopay: "Online-Zahlung ist noch nicht aktiv. Schick das an", openmail: "Im E-Mail-Programm öffnen",
+      almost: "Du bist dabei!", nopay: "Schau in dein Postfach: eine Bestätigung ist unterwegs.", eSend: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.",
       tbc: "Datum folgt", legal: "Impressum", nlabel: "Keine Zeit oder schon voll? Erfahre den nächsten Termin per E-Mail.", nbtn: "Benachrichtigen", nph: "du@beispiel.ch", nok: "Danke! Ich melde mich zum nächsten Spaziergang.", nerr: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.", full: "Dieser Spaziergang ist voll. Hinterlass unten deine E-Mail für den nächsten.", calApple: "Apple / Outlook", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
     }
   };
@@ -314,7 +314,6 @@ const ROLES = [
 
   const $ = id => document.getElementById(id);
 
-  $("mail").textContent = CONFIG.email;
   $("foot").textContent = CONFIG.email;
 
   $("post").insertAdjacentHTML("beforeend", ROLES.map(r =>
@@ -407,7 +406,7 @@ const ROLES = [
     if ($("ncompany").value) { msg.textContent = t("nok"); return; }
     // MailerLite's own form endpoint (reCAPTCHA is off on that form)
     const fd = new FormData();
-    fd.append("fields[email]", em); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+    fd.append("fields[email]", em); fd.append("fields[language]", lang); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
     fetch(CONFIG.listForm, { method: "POST", body: fd, mode: "no-cors" })
       .then(() => { msg.textContent = t("nok"); $("nemail").value = ""; })
       .catch(() => { msg.textContent = t("nerr"); })
@@ -418,24 +417,22 @@ const ROLES = [
     e.preventDefault();
     const err = $("err");
     if (!picked.size) { err.textContent = t("eRole"); document.querySelector(".sign").focus(); return; }
-    const roleIds = ROLES.filter(r => picked.has(r.id)).map(r => r.id);
     const roleNames = ROLES.filter(r => picked.has(r.id)).map(r => r.name).join(", ");
     err.textContent = "";
 
-    if (CONFIG.stripeLink.startsWith("https://")) {
-      // role + times go to Stripe as client_reference_id (letters, digits, - and _ only)
-      const ref = ("roles_" + roleIds.join("-") + (src ? "_src_" + src : "")).slice(0, 200);
-      window.location.href = CONFIG.stripeLink + (CONFIG.stripeLink.includes("?") ? "&" : "?") +
-        "client_reference_id=" + encodeURIComponent(ref) + (lang === "de" ? "&locale=de" : "");
-      return;
-    }
-
-    const body = `Happy with: ${roleNames}\nWalk: ${CONFIG.walk.when.en}`;
-    $("summary").textContent = body;
-    $("mailto").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Talkie Walkie Club sign-up") + "&body=" + encodeURIComponent(body);
-    $("f").style.display = "none";
-    $("done").classList.add("on");
-    $("done").scrollIntoView({block:"start"});
+    const nm = $("fname").value.trim(), em = $("femail").value.trim();
+    if (!nm) { err.textContent = t("eName"); $("fname").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = t("eMail"); $("femail").focus(); return; }
+    // same MailerLite form as "notify me"; the "walk" field marks a sign-up, so the welcome email confirms the walk
+    const fd = new FormData();
+    fd.append("fields[email]", em); fd.append("fields[name]", nm); fd.append("fields[roles]", roleNames);
+    fd.append("fields[language]", lang); fd.append("fields[walk]", CONFIG.walk.id);
+    fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+    $("fbtn").disabled = true;
+    fetch(CONFIG.listForm, { method: "POST", body: fd, mode: "no-cors" })
+      .then(() => { $("f").style.display = "none"; $("done").classList.add("on"); })
+      .catch(() => { err.textContent = t("eSend"); })
+      .finally(() => { $("fbtn").disabled = false; });
   });
 }
 </script>
