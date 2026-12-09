@@ -84,7 +84,7 @@ html{scroll-snap-type:y mandatory}
 .when .wd{font-weight:500;font-size:clamp(17px,4.6vw,22px);line-height:1.2}
 .when .wp{font-size:17px}
 .when .wc{font-size:15px;line-height:1.35;color:#333;margin-top:4px}
-.joinb{margin-top:10px;min-height:52px;border:0;border-radius:2px;background:var(--y);color:#111;font:500 20px/1 "Fira Sans Condensed",sans-serif;cursor:pointer}
+.joinb{margin-top:16px;min-height:52px;border:0;border-radius:2px;background:var(--y);color:#111;font:500 20px/1 "Fira Sans Condensed",sans-serif;cursor:pointer}
 .nextd{margin-top:2px;min-height:40px;border:0;background:none;color:#333;font:400 15px/1.2 "Fira Sans Condensed",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .nextd:focus-visible{outline:3px solid #111}
 .joinb:focus-visible{outline:3px solid #111;outline-offset:3px}
@@ -110,8 +110,7 @@ html{scroll-snap-type:y mandatory}
     <button class="city on-pole bolts" type="button" id="city-zh" aria-label="Zürich, 1 hour"><b>Zürich</b><em>1 h</em></button>
   </div>
   <div class="dia on-pole bolts"><p class="b" data-t="h1">Fancy a walk?</p><p class="s" data-t="h2">With a small group you haven't met yet.</p>
-    <div class="when"><p class="wd" id="hero-when"></p><button class="joinb" type="button" id="joinbtn" data-t="joinbtn">Join the walk</button>
-    <button class="nextd" type="button" id="nextbtn" data-t="nextd">Can't make Saturday? Get the next date</button></div></div>
+    <button class="joinb" type="button" id="joinbtn" data-t="joinbtn">Join the walk</button></div>
   <div class="hw on-pole">
     <button class="how bolts" type="button" aria-expanded="false" aria-controls="p-how" data-t="how">How</button>
     <button class="how bolts" type="button" aria-expanded="false" aria-controls="p-why" data-t="why">Why</button>
@@ -324,7 +323,6 @@ const ROLES = [
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll("[data-tp]").forEach(el => { el.placeholder = t(el.dataset.tp); });
-    $("hero-when").textContent = CONFIG.walk.short[lang] || t("tbc");
     const w = CONFIG.walk.when[lang]; const el = $("w-when"); el.textContent = w || t("tbc"); el.classList.toggle("tbc", !w);
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     const cues = document.querySelectorAll(".cue"); if (cues[0]) cues[0].setAttribute("aria-label", t("toRoles")); if (cues[1]) cues[1].setAttribute("aria-label", t("toJoin"));
@@ -364,10 +362,6 @@ const ROLES = [
   if (!picked.size) { picked.add("wanderer"); const w = document.querySelector('.sign[data-id="wanderer"]'); if (w) w.dataset.tip = tipOf("wanderer"); }
   applyLang();
 
-  $("nextbtn").addEventListener("click", () => {
-    $("nf").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center"});
-    setTimeout(() => $("nemail").focus({preventScroll: true}), 600);
-  });
   $("city-zh").addEventListener("click", () => document.querySelector(".pick").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}));
   // How / Why: one open at a time; clicking the open one closes it
   const hwBtns = document.querySelectorAll(".hw>button");
