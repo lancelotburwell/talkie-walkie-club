@@ -140,6 +140,19 @@ div.city{cursor:default}div.city:hover{filter:none}
 .pick{background:var(--stone);padding:clamp(36px,5vw,60px) 0}
 .plate{display:grid;justify-items:center;width:min(300px,calc(100% - 32px));margin:0 auto 10px;padding:18px 20px 17px;background:#f6f6f4;color:#111;text-align:center;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
 .plate.bolts::before{left:calc(50% - 6px);top:7px;bottom:7px}
+/* nudge: pink pen circle + arrow when someone signs up without a role */
+.nudge{position:absolute;inset:0;pointer-events:none;display:none;z-index:3}
+.nudge.on{display:block}
+.plate:has(.nudge.on){z-index:5}
+.nudge svg{position:absolute;overflow:visible;fill:none;stroke:#e5508f;stroke-linecap:round;stroke-linejoin:round}
+.nudge .ring{left:-14px;top:-12px;width:calc(100% + 28px);height:calc(100% + 24px)}
+.nudge .ring path{stroke-width:3.5;stroke-dasharray:1;animation:pen .55s ease-out backwards}
+.nudge .arr{left:-4px;top:calc(100% + 16px);width:78px;height:96px}
+.nudge .arr path{stroke-width:3.5;stroke-dasharray:1;animation:pen .4s ease-out .5s backwards}
+.nudge em{position:absolute;right:calc(50% + 18px);top:calc(100% + 116px);white-space:nowrap;color:#e5508f;font:600 20px/1 "Fira Sans Condensed",sans-serif;font-style:normal;transform:rotate(-7deg);animation:pop .35s ease-out .85s backwards,wig 1.6s ease-in-out 1.3s 2}
+@keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:rotate(-7deg) scale(.6)}}
+@keyframes wig{0%,100%{transform:rotate(-7deg)}25%{transform:rotate(-2deg)}75%{transform:rotate(-11deg)}}
 .plate b{font:500 24px/1.1 "Fira Sans Condensed",sans-serif}
 .plate small{font:400 15px/1.3 "Fira Sans Condensed",sans-serif;color:#444}
 .post{--w:min(352px,calc(50% + 6px));--h:86px;--tip:43px;display:grid;gap:6px}
@@ -159,7 +172,7 @@ div.city{cursor:default}div.city:hover{filter:none}
 @media(max-width:700px){.post{--w:calc(50% + 14px);--h:84px;--tip:32px}.sign{padding:0 calc(var(--tip) + 8px) 0 34px}.sign.l{margin-left:calc(50% + 20px - var(--w));padding:0 34px 0 calc(var(--tip) + 8px)}.sign b{font-size:21px}.sign span{font-size:13px;line-height:1.2;margin-top:2px}}
 </style>
 <section class="pick" aria-labelledby="pickh">
-  <div class="plate on-pole bolts"><b id="pickh" data-t="pick">Which roles suit you?</b><small data-t="pick2">Pick as many as you like: the more, the merrier</small></div>
+  <div class="plate on-pole bolts"><b id="pickh" data-t="pick">Which roles suit you?</b><small data-t="pick2">Pick as many as you like: the more, the merrier</small><span class="nudge" id="nudge" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M54 5 C84 3 99 22 98 50 C97 81 76 97 48 96 C19 95 2 78 3 48 C4 19 27 4 62 8"/></svg><svg class="arr" viewBox="0 0 78 96"><path pathLength="1" d="M10 92 C4 60 22 26 62 8 M46 6 L63 7 L56 22"/></svg><em data-t="nudge">Pick your roles!</em></span></div>
   <div class="post" id="post" role="group" aria-label="Roles"></div>
   <button class="cue" type="button" data-to="join" aria-label="Scroll to sign up"><svg viewBox="0 0 145 230" aria-hidden="true"><polygon points="48,0 97,0 97,115 145,115 72.5,230 0,115 48,115" fill="#e5508f"/></svg></button>
 </section>
@@ -270,7 +283,7 @@ const ROLES = [
       fname: "First name", email: "Email", pay: "Count me in",
      
       none: "Pick your roles on the signpost first. As many as you like.", some: "You're coming as: ",
-      eRole: "Pick at least one role on the signpost.", eName: "Add your first name.", eMail: "That email doesn't look right.",
+      eRole: "Pick at least one role on the signpost.", nudge: "Pick your roles!", eName: "Add your first name.", eMail: "That email doesn't look right.",
       almost: "You're in!", waitbtn: "Put me on the waitlist", wlH: "You're on the waitlist", wlP: "Saturday is full. I'll email you first if a spot opens up.", nopay: "Check your inbox: a confirmation email is on its way.", eSend: "That didn't work. Try again, or email me.",
       tbc: "Date to come", legal: "Legal notice & privacy", nlabel: "Can't make it, or is it full? Get the next date by email.", nbtn: "I can't make it, I'd love to join the next one", nph: "you@example.com", nok: "Thanks! I'll let you know about the next walk.", nerr: "That didn't work. Try again, or email me.", full: "This walk is full. Join the waitlist and I'll write first if a spot opens.", calApple: "Apple / Outlook", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
     },
@@ -287,7 +300,7 @@ const ROLES = [
       signup: "Anmelden", first: "Erster Spaziergang", mailnote: "Ich bestätige bis Freitag 18:00 und schicke den genauen Treffpunkt per E-Mail.",
       fname: "Vorname", email: "E-Mail", pay: "Ich bin dabei",
       none: "Wähle zuerst oben deine Rollen. So viele du magst.", some: "Du kommst als: ",
-      eRole: "Wähle mindestens eine Rolle.", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",
+      eRole: "Wähle mindestens eine Rolle.", nudge: "Wähl deine Rollen!", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",
       almost: "Du bist dabei!", waitbtn: "Auf die Warteliste", wlH: "Du bist auf der Warteliste", wlP: "Samstag ist voll. Ich schreibe dir zuerst, wenn ein Platz frei wird.", nopay: "Schau in dein Postfach: eine Bestätigung ist unterwegs.", eSend: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.",
       tbc: "Datum folgt", legal: "Impressum", nlabel: "Keine Zeit oder schon voll? Erfahre den nächsten Termin per E-Mail.", nbtn: "Ich kann nicht, wäre gern beim nächsten Mal dabei", nph: "du@beispiel.ch", nok: "Danke! Ich melde mich zum nächsten Spaziergang.", nerr: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.", full: "Dieser Spaziergang ist voll. Trag dich auf die Warteliste ein, ich schreibe zuerst, wenn ein Platz frei wird.", calApple: "Apple / Outlook", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
     }
@@ -353,6 +366,7 @@ const ROLES = [
     if (picked.has(id)) picked.delete(id);
     else { picked.add(id); b.dataset.tip = tipOf(id); }
     $("err").textContent = "";
+    $("nudge").classList.remove("on");
     render();
 
   });
@@ -426,7 +440,14 @@ const ROLES = [
     e.preventDefault();
     const err = $("err");
     if (CONFIG.full) { $("nbtn").click(); return; }   // Enter while full: just the next-date list
-    if (!picked.size) { err.textContent = t("eRole"); document.querySelector(".sign").focus(); return; }
+    if (!picked.size) {
+      err.textContent = t("eRole");
+      const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, n = $("nudge");
+      n.classList.remove("on");
+      document.querySelector(".pick").scrollIntoView({behavior: calm ? "auto" : "smooth"});
+      setTimeout(() => { n.classList.add("on"); document.querySelector(".sign").focus({preventScroll: true}); }, calm ? 0 : 650);
+      return;
+    }
     const roleNames = ROLES.filter(r => picked.has(r.id)).map(r => r.name).join(", ");
     err.textContent = "";
 
