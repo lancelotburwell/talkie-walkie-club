@@ -66,9 +66,12 @@ Open `index.html` locally in a browser, or check at 390 × 844 and 1280 × 800. 
 
 ## Sign-up and emails (MailerLite, since 9 Dec 2026)
 
-- The first walk is free. One form (first name, email) with two buttons: "count me in" (sign-up) and "can't make saturday? just tell me the next date" (notify). Both post to the MailerLite form "stay posted" (`CONFIG.listForm`, double opt-in off), which adds people to the group "walk updates".
-- Fields sent: `name`, `roles` (picked role names), `language` (`en`/`de`, from the site language), `walk` (`CONFIG.walk.id`, only on sign-up).
-- Automation "welcome emails (sign-up / notify me, en / de)": walk set means sign-up confirmation, otherwise notify-me thanks; each in the subscriber's language. The sign-up email names the date (Saturday 12 December, 14:00): change it in MailerLite for a new walk.
-- Segment "first walk sign-ups (12 dec)" lists sign-ups (walk = 2026-12-12). Count sign-ups there; there is no automatic cap at 6.
+- The first walk is free. One form (first name, email) with two buttons: "count me in" and "can't make saturday? just tell me the next date".
+- Both go to `api/signup.js` (Vercel function, env vars `MAILERLITE_API_KEY` and `NTFY_TOPIC` set in Vercel). If the function answers 503 (no key) the page falls back to the MailerLite form "stay posted" (`CONFIG.listForm`).
+- Limit: `CAP = 8` in `api/signup.js`. The first 8 go to group "12 dec: in", later ones to "12 dec: waitlist"; everyone also joins "walk updates". When full, the page shows "this walk is full" and the button becomes "put me on the waitlist".
+- Fields: `name`, `roles`, `language` (`en`/`de`), `walk` (`2026-12-12`, or `2026-12-12 waitlist`).
+- Automations (each EN/DE by `language`): "12 dec: you're in", "12 dec: waitlist", "notify me: next date" (walk not set). The old "welcome emails (sign-up / notify me, en / de)" is off.
+- Each sign-up sends a push to Lancelot's phone via ntfy (topic in `NTFY_TOPIC`).
+- New walk: update `WALK` and the group ids in `api/signup.js` (new "in"/"waitlist" groups), `CONFIG.walk.id`, and the dates in the MailerLite emails.
 - The paid Stripe version is saved as git tag `stripe-version`.
 - Claude can reach MailerLite through the MailerLite connector.
