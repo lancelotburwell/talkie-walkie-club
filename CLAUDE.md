@@ -36,7 +36,7 @@ Everything that changes per walk is in `CONFIG` near the top of the `<script>` i
 
 - First person singular ("I'll confirm…"), friendly, short. No "we/our".
 - Every user-facing string exists in English and German (`T.en`, `T.de`, applied via `data-t`). German uses "du" and Swiss spelling (no ß).
-- Roles: Wanderer, Navigator, Welcomer, Local, Newcomer. Names stay English in both languages. No Photographer (people shouldn't be photographed by strangers before saying hello).
+- Roles: Wanderer, Navigator, Welcomer, Local, Newcomer, Patron (buys the first round of coffee). Names stay English in both languages. No Photographer (people shouldn't be photographed by strangers before saying hello).
 - Don't name the exact meeting place on the site; it's sent by email. Don't promise balanced groups.
 - Walk: about 1 hour, small groups of up to six, goes ahead with 3+, CHF 10 incl. one coffee after, full refund if it doesn't go ahead.
 
