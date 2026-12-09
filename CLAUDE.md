@@ -18,7 +18,7 @@ Everything that changes per walk is in `CONFIG` near the top of the `<script>` i
 - `stripeLink` — live Stripe Payment Link. The page appends `client_reference_id=roles_<ids>` (chosen roles) and `locale=de` for German.
 - `email` — contact address (talkiewalkieclub@gmail.com).
 - `listForm` — MailerLite embedded-form endpoint for the "Notify me" email field (reCAPTCHA and double opt-in are off on that form).
-- `full` — set to `true` when the walk is full: hides the payment button, shows "This walk is full", keeps the email field.
+- `full` — set to `true` when the walk is full: hides "count me in", shows "This walk is full", keeps the next-date button. Let up to about 8 sign up (no-shows), then set it.
 - `walk.when`, `walk.short` — date texts (EN/DE).
 - `walk.start`, `walk.end` — UTC times for the Google Calendar link.
 
@@ -66,7 +66,7 @@ Open `index.html` locally in a browser, or check at 390 × 844 and 1280 × 800. 
 
 ## Sign-up and emails (MailerLite, since 9 Dec 2026)
 
-- The first walk is free. Sign-up (first name, email) and "notify me" both post to the MailerLite form "stay posted" (`CONFIG.listForm`, double opt-in off), which adds people to the group "walk updates".
+- The first walk is free. One form (first name, email) with two buttons: "count me in" (sign-up) and "can't make saturday? just tell me the next date" (notify). Both post to the MailerLite form "stay posted" (`CONFIG.listForm`, double opt-in off), which adds people to the group "walk updates".
 - Fields sent: `name`, `roles` (picked role names), `language` (`en`/`de`, from the site language), `walk` (`CONFIG.walk.id`, only on sign-up).
 - Automation "welcome emails (sign-up / notify me, en / de)": walk set means sign-up confirmation, otherwise notify-me thanks; each in the subscriber's language. The sign-up email names the date (Saturday 12 December, 14:00): change it in MailerLite for a new walk.
 - Segment "first walk sign-ups (12 dec)" lists sign-ups (walk = 2026-12-12). Count sign-ups there; there is no automatic cap at 6.
