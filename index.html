@@ -29,6 +29,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+/* house style: everything lowercase, only the club name plate in caps; typed text stays as typed */
+body,button,select{text-transform:lowercase}input,textarea{text-transform:none}
 h1,h2{font-family:"Barlow Condensed",Arial Narrow,sans-serif}
 .page{--pole:26px;--px:50%;--half:13px;position:relative}
 .page>.pole{position:absolute;z-index:1;left:calc(var(--px) - var(--half));top:18px;bottom:64px;width:var(--pole);background:linear-gradient(90deg,#80868b,#cfd4d7 35%,#eef1f2 45%,#a3a9ad 65%,#6c7276)}
