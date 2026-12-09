@@ -215,16 +215,10 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
       <p class="err" id="err" role="alert"></p>
       <div><label for="fname" data-t="fname">First name</label><input id="fname" type="text" autocomplete="given-name" required></div>
       <div><label for="femail" data-t="email">Email</label><input id="femail" type="email" autocomplete="email" required></div>
+      <input id="ncompany" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p class="full" id="full" data-t="full" hidden></p>
       <button class="go" type="submit" id="fbtn" data-t="pay">Count me in</button>
-    </form>
-    <p class="full" id="full" data-t="full" hidden></p>
-    <form class="notify" id="nf" novalidate>
-      <label for="nemail" data-t="nlabel">Can't make it, or is it full? Get the next date by email.</label>
-      <div class="nrow">
-        <input id="ncompany" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <input id="nemail" type="email" autocomplete="email" data-tp="nph" placeholder="you@example.com" required>
-        <button type="submit" id="nbtn" data-t="nbtn">Notify me</button>
-      </div>
+      <button class="nextd" type="button" id="nbtn" data-t="nbtn">Can't make Saturday? Just tell me the next date</button>
       <p class="nmsg" id="nmsg" role="status"></p>
     </form>
     <div class="done" id="done" role="status">
@@ -277,7 +271,7 @@ const ROLES = [
       none: "Pick the roles you'd feel comfortable in on the signpost.", some: "You'd be comfortable as: ",
       eRole: "Pick at least one role on the signpost.", eName: "Add your first name.", eMail: "That email doesn't look right.",
       almost: "You're in!", nopay: "Check your inbox: a confirmation email is on its way.", eSend: "That didn't work. Try again, or email me.",
-      tbc: "Date to come", legal: "Legal notice & privacy", nlabel: "Can't make it, or is it full? Get the next date by email.", nbtn: "Notify me", nph: "you@example.com", nok: "Thanks! I'll let you know about the next walk.", nerr: "That didn't work. Try again, or email me.", full: "This walk is full. Leave your email below for the next one.", calApple: "Apple / Outlook", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
+      tbc: "Date to come", legal: "Legal notice & privacy", nlabel: "Can't make it, or is it full? Get the next date by email.", nbtn: "Can't make Saturday? Just tell me the next date", nph: "you@example.com", nok: "Thanks! I'll let you know about the next walk.", nerr: "That didn't work. Try again, or email me.", full: "This walk is full. Leave your email for the next one.", calApple: "Apple / Outlook", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
     },
     de: {
       h1: "Lust auf einen Spaziergang?", h2: "In einer Gruppe, die du noch nicht kennst.", how: "Wie", why: "Warum", w1: "Hallo, ich heisse Lancelot, und ich gehe immer seltener aus dem Haus, wenn ich nicht muss. Was ich versuche: spazieren gehen, wann immer ich kann. Und in letzter Zeit rede ich gern mit Fremden, ob im Zug oder beim Einkaufen. Einfach kurze Gespräche. Diese zwei kleinen Dinge tun mir gut, also möchte ich sie verbinden.",
@@ -294,7 +288,7 @@ const ROLES = [
       none: "Wähle oben die Rollen, bei denen du dich wohlfühlst.", some: "Passt für dich: ",
       eRole: "Wähle mindestens eine Rolle.", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",
       almost: "Du bist dabei!", nopay: "Schau in dein Postfach: eine Bestätigung ist unterwegs.", eSend: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.",
-      tbc: "Datum folgt", legal: "Impressum", nlabel: "Keine Zeit oder schon voll? Erfahre den nächsten Termin per E-Mail.", nbtn: "Benachrichtigen", nph: "du@beispiel.ch", nok: "Danke! Ich melde mich zum nächsten Spaziergang.", nerr: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.", full: "Dieser Spaziergang ist voll. Hinterlass unten deine E-Mail für den nächsten.", calApple: "Apple / Outlook", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
+      tbc: "Datum folgt", legal: "Impressum", nlabel: "Keine Zeit oder schon voll? Erfahre den nächsten Termin per E-Mail.", nbtn: "Samstag geht nicht? Nur den nächsten Termin erfahren", nph: "du@beispiel.ch", nok: "Danke! Ich melde mich zum nächsten Spaziergang.", nerr: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.", full: "Dieser Spaziergang ist voll. Hinterlass deine E-Mail für den nächsten.", calApple: "Apple / Outlook", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
     }
   };
   let lang = "en";
@@ -394,19 +388,19 @@ const ROLES = [
   addEventListener("resize", fitPole);
   if (document.fonts) document.fonts.ready.then(fitPole);
 
-  if (CONFIG.full) { $("f").hidden = true; $("full").hidden = false; }
+  if (CONFIG.full) { $("fbtn").hidden = true; $("full").hidden = false; }
 
-  $("nf").addEventListener("submit", e => {
-    e.preventDefault();
-    const em = $("nemail").value.trim(), msg = $("nmsg");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = t("eMail"); $("nemail").focus(); return; }
+  $("nbtn").addEventListener("click", () => {
+    const em = $("femail").value.trim(), nm = $("fname").value.trim(), msg = $("nmsg");
+    $("err").textContent = "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = t("eMail"); $("femail").focus(); return; }
     $("nbtn").disabled = true;
     if ($("ncompany").value) { msg.textContent = t("nok"); return; }
     // MailerLite's own form endpoint (reCAPTCHA is off on that form)
     const fd = new FormData();
-    fd.append("fields[email]", em); fd.append("fields[language]", lang); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+    fd.append("fields[email]", em); if (nm) fd.append("fields[name]", nm); fd.append("fields[language]", lang); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
     fetch(CONFIG.listForm, { method: "POST", body: fd, mode: "no-cors" })
-      .then(() => { msg.textContent = t("nok"); $("nemail").value = ""; })
+      .then(() => { msg.textContent = t("nok"); })
       .catch(() => { msg.textContent = t("nerr"); })
       .finally(() => { $("nbtn").disabled = false; });
   });
@@ -414,6 +408,7 @@ const ROLES = [
   $("f").addEventListener("submit", e => {
     e.preventDefault();
     const err = $("err");
+    if (CONFIG.full) { $("nbtn").click(); return; }   // Enter while full: just the next-date list
     if (!picked.size) { err.textContent = t("eRole"); document.querySelector(".sign").focus(); return; }
     const roleNames = ROLES.filter(r => picked.has(r.id)).map(r => r.name).join(", ");
     err.textContent = "";
