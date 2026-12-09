@@ -91,8 +91,9 @@ html{scroll-snap-type:y mandatory}
 /* "How" and "Why": one pink strip on the pole, bolts in the middle; the open one's text drops down full width below */
 .hw{justify-self:center;width:min(380px,calc(100% - 32px));display:grid;gap:6px}
 .how{position:relative;background:#e5508f;color:#111;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);font-family:"Fira Sans Condensed",sans-serif}
-.strip{display:grid;grid-template-columns:1fr 1fr}
-.strip button{border:0;background:none;color:#111;font-family:inherit;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;min-height:62px;padding:18px 24px;font-size:19px;font-weight:500}
+.strip{--tip:34px;justify-self:center;display:grid;grid-template-columns:1fr 1fr;padding:0 var(--tip);box-shadow:none;border-radius:0;clip-path:polygon(var(--tip) 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,var(--tip) 100%,0 50%)}
+.strip button{border:0;background:none;color:#111;font-family:inherit;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;min-height:62px;padding:18px 18px;font-size:19px;font-weight:500}
+.strip button:first-child{flex-direction:row-reverse}
 .strip button::after{content:"+";font-weight:400;font-size:22px;line-height:1}
 .strip button[aria-expanded=true]::after{content:"–"}
 .strip button:focus-visible{outline:3px solid #111;outline-offset:-3px}
