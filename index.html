@@ -159,7 +159,7 @@ div.city{cursor:default}div.city:hover{filter:none}
 @media(max-width:700px){.post{--w:calc(50% + 14px);--h:84px;--tip:32px}.sign{padding:0 calc(var(--tip) + 8px) 0 34px}.sign.l{margin-left:calc(50% + 20px - var(--w));padding:0 34px 0 calc(var(--tip) + 8px)}.sign b{font-size:21px}.sign span{font-size:13px;line-height:1.2;margin-top:2px}}
 </style>
 <section class="pick" aria-labelledby="pickh">
-  <div class="plate on-pole bolts"><b id="pickh" data-t="pick">Which roles suit you?</b><small data-t="pick2">Pick all you'd feel comfortable in</small></div>
+  <div class="plate on-pole bolts"><b id="pickh" data-t="pick">Which roles suit you?</b><small data-t="pick2">Pick as many as you like: the more, the merrier</small></div>
   <div class="post" id="post" role="group" aria-label="Roles"></div>
   <button class="cue" type="button" data-to="join" aria-label="Scroll to sign up"><svg viewBox="0 0 145 230" aria-hidden="true"><polygon points="48,0 97,0 97,115 145,115 72.5,230 0,115 48,115" fill="#e5508f"/></svg></button>
 </section>
@@ -208,7 +208,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
 <section class="join" id="join" aria-labelledby="joinh">
   <div class="board on-pole bolts">
     <h2 id="joinh" data-t="signup">Sign up</h2>
-    <p class="chosen" id="chosen">Pick the roles you'd feel comfortable in on the signpost.</p>
+    <p class="chosen" id="chosen">Pick your roles on the signpost first. As many as you like.</p>
     <p class="rows"><span data-t="first">First walk</span><b id="w-when"></b><span class="cal"><a href="walk.ics" id="cal-ics" data-t="calApple">Apple / Outlook</a><span aria-hidden="true"> · </span><a id="cal-g" target="_blank" rel="noopener">Google Calendar</a></span><small data-t="mailnote"></small></p>
     <form id="f" novalidate>
       <p class="err" id="err" role="alert"></p>
@@ -258,35 +258,35 @@ const ROLES = [
   const T = {
     en: {
       h1: "Fancy a walk?", h2: "With a small group you haven't met yet.", how: "How", why: "Why", w1: "I'm Lancelot. Funnily enough, some of my best friends are people I met by chance, at a party, while bouldering, or just out on a walk. Most days it's easier to stay in, and I often do. But each of those friendships started on a day I didn't. So: a walk, some strangers, and no plan beyond that.",
-      s1: "Pick a role and sign up.",
+      s1: "Pick your roles, as many as you like, and sign up.",
       s2: "It goes ahead with 3 people, up to a maximum of 6.",
       s3: "You'll get an email the night before confirming the meeting point.",
       s4: "Show up, walk, talk and have fun.",
-      pick: "Which roles suit you?", pick2: "Pick all you'd feel comfortable in",
+      pick: "Which roles suit you?", pick2: "Pick as many as you like: the more, the merrier",
       navigator: "Keeps us heading the right way", welcomer: "The first friendly face", local: "Shows us one thing they like",
       newcomer: "New in town, full of questions", patron: "Buys the first round of coffee", photographer: "Takes a few photos along the way", wanderer: "Here for the walk and the chat",
       joinbtn: "Join the walk", nextd: "Can't make Saturday? Get the next date",
       signup: "Sign up", first: "First walk", mailnote: "I'll confirm by Friday 18:00 and email the exact meeting point.",
       fname: "First name", email: "Email", pay: "Count me in",
      
-      none: "Pick the roles you'd feel comfortable in on the signpost.", some: "You'd be comfortable as: ",
+      none: "Pick your roles on the signpost first. As many as you like.", some: "You're coming as: ",
       eRole: "Pick at least one role on the signpost.", eName: "Add your first name.", eMail: "That email doesn't look right.",
       almost: "You're in!", waitbtn: "Put me on the waitlist", wlH: "You're on the waitlist", wlP: "Saturday is full. I'll email you first if a spot opens up.", nopay: "Check your inbox: a confirmation email is on its way.", eSend: "That didn't work. Try again, or email me.",
       tbc: "Date to come", legal: "Legal notice & privacy", nlabel: "Can't make it, or is it full? Get the next date by email.", nbtn: "I can't make it, I'd love to join the next one", nph: "you@example.com", nok: "Thanks! I'll let you know about the next walk.", nerr: "That didn't work. Try again, or email me.", full: "This walk is full. Join the waitlist and I'll write first if a spot opens.", calApple: "Apple / Outlook", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
     },
     de: {
       h1: "Lust auf einen Spaziergang?", h2: "In einer Gruppe, die du noch nicht kennst.", how: "Wie", why: "Warum", w1: "Ich bin Lancelot. Witzigerweise habe ich einige meiner besten Freunde zufällig kennengelernt: an einer Party, beim Bouldern oder einfach auf einem Spaziergang. Meistens ist es einfacher, zu Hause zu bleiben, und oft tue ich das auch. Aber jede dieser Freundschaften hat an einem Tag angefangen, an dem ich es nicht getan habe. Also: ein Spaziergang, ein paar Fremde, und sonst kein Plan.",
-      s1: "Rolle wählen und anmelden.",
+      s1: "Rollen wählen, so viele du magst, und anmelden.",
       s2: "Findet ab 3 Personen statt, maximal 6.",
       s3: "Am Abend vorher bekommst du eine E-Mail mit dem Treffpunkt.",
       s4: "Vorbeikommen, spazieren, reden und Spass haben.",
-      pick: "Welche Rollen passen?", pick2: "Wähle alle, bei denen du dich wohlfühlst",
+      pick: "Welche Rollen passen?", pick2: "Wähle so viele du magst: je mehr, desto lustiger",
       navigator: "Hält uns auf Kurs", welcomer: "Das erste Lächeln", local: "Zeigt uns etwas, das er/sie mag",
       newcomer: "Neu hier, voller Fragen", patron: "Lädt zum Kaffee ein", photographer: "Macht unterwegs ein paar Fotos", wanderer: "Nur zum Laufen und Plaudern",
       joinbtn: "Mitkommen", nextd: "Samstag geht nicht? Nächsten Termin erfahren",
       signup: "Anmelden", first: "Erster Spaziergang", mailnote: "Ich bestätige bis Freitag 18:00 und schicke den genauen Treffpunkt per E-Mail.",
       fname: "Vorname", email: "E-Mail", pay: "Ich bin dabei",
-      none: "Wähle oben die Rollen, bei denen du dich wohlfühlst.", some: "Passt für dich: ",
+      none: "Wähle zuerst oben deine Rollen. So viele du magst.", some: "Du kommst als: ",
       eRole: "Wähle mindestens eine Rolle.", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",
       almost: "Du bist dabei!", waitbtn: "Auf die Warteliste", wlH: "Du bist auf der Warteliste", wlP: "Samstag ist voll. Ich schreibe dir zuerst, wenn ein Platz frei wird.", nopay: "Schau in dein Postfach: eine Bestätigung ist unterwegs.", eSend: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.",
       tbc: "Datum folgt", legal: "Impressum", nlabel: "Keine Zeit oder schon voll? Erfahre den nächsten Termin per E-Mail.", nbtn: "Ich kann nicht, wäre gern beim nächsten Mal dabei", nph: "du@beispiel.ch", nok: "Danke! Ich melde mich zum nächsten Spaziergang.", nerr: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.", full: "Dieser Spaziergang ist voll. Trag dich auf die Warteliste ein, ich schreibe zuerst, wenn ein Platz frei wird.", calApple: "Apple / Outlook", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
@@ -359,7 +359,6 @@ const ROLES = [
 
   try{ const saved = JSON.parse(localStorage.getItem("wtc-roles") || "[]"); saved.forEach(id => { if (ROLES.some(r => r.id === id)) { picked.add(id); const b = document.querySelector(`.sign[data-id="${id}"]`); if (b) b.dataset.tip = tipOf(id); } }); }catch(e){}
   // Wanderer is pre-selected so anyone can book straight away
-  if (!picked.size) { picked.add("wanderer"); const w = document.querySelector('.sign[data-id="wanderer"]'); if (w) w.dataset.tip = tipOf("wanderer"); }
   applyLang();
 
   $("city-zh").addEventListener("click", () => document.querySelector(".pick").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}));
