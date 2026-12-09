@@ -235,7 +235,8 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
   const CONFIG = {
     email: "talkiewalkieclub@gmail.com",
     listForm: "https://assets.mailerlite.com/jsonp/2851467/forms/206146898066671204/subscribe",
-    full: false,   // set to true when the walk is full: hides payment, keeps the email sign-up
+    api: "/api/signup",   // counts sign-ups: the first 8 are in, then waitlist (api/signup.js); without an API key it falls back to listForm
+    full: false,   // set to true to close sign-up by hand: hides "count me in", keeps "just tell me the next date"
     walk: {
       when: { en: "Saturday 12 December, 14:00", de: "Samstag, 12. Dezember, 14:00" },
       id: "2026-12-12",   // sent to MailerLite as the "walk" field; marks a sign-up so the welcome email confirms the walk
@@ -270,8 +271,8 @@ const ROLES = [
      
       none: "Pick the roles you'd feel comfortable in on the signpost.", some: "You'd be comfortable as: ",
       eRole: "Pick at least one role on the signpost.", eName: "Add your first name.", eMail: "That email doesn't look right.",
-      almost: "You're in!", nopay: "Check your inbox: a confirmation email is on its way.", eSend: "That didn't work. Try again, or email me.",
-      tbc: "Date to come", legal: "Legal notice & privacy", nlabel: "Can't make it, or is it full? Get the next date by email.", nbtn: "Can't make Saturday? Just tell me the next date", nph: "you@example.com", nok: "Thanks! I'll let you know about the next walk.", nerr: "That didn't work. Try again, or email me.", full: "This walk is full. Leave your email for the next one.", calApple: "Apple / Outlook", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
+      almost: "You're in!", waitbtn: "Put me on the waitlist", wlH: "You're on the waitlist", wlP: "Saturday is full. I'll email you first if a spot opens up.", nopay: "Check your inbox: a confirmation email is on its way.", eSend: "That didn't work. Try again, or email me.",
+      tbc: "Date to come", legal: "Legal notice & privacy", nlabel: "Can't make it, or is it full? Get the next date by email.", nbtn: "Can't make Saturday? Just tell me the next date", nph: "you@example.com", nok: "Thanks! I'll let you know about the next walk.", nerr: "That didn't work. Try again, or email me.", full: "This walk is full. Join the waitlist and I'll write first if a spot opens.", calApple: "Apple / Outlook", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
     },
     de: {
       h1: "Lust auf einen Spaziergang?", h2: "In einer Gruppe, die du noch nicht kennst.", how: "Wie", why: "Warum", w1: "Hallo, ich heisse Lancelot, und ich gehe immer seltener aus dem Haus, wenn ich nicht muss. Was ich versuche: spazieren gehen, wann immer ich kann. Und in letzter Zeit rede ich gern mit Fremden, ob im Zug oder beim Einkaufen. Einfach kurze Gespräche. Diese zwei kleinen Dinge tun mir gut, also möchte ich sie verbinden.",
@@ -287,8 +288,8 @@ const ROLES = [
       fname: "Vorname", email: "E-Mail", pay: "Ich bin dabei",
       none: "Wähle oben die Rollen, bei denen du dich wohlfühlst.", some: "Passt für dich: ",
       eRole: "Wähle mindestens eine Rolle.", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",
-      almost: "Du bist dabei!", nopay: "Schau in dein Postfach: eine Bestätigung ist unterwegs.", eSend: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.",
-      tbc: "Datum folgt", legal: "Impressum", nlabel: "Keine Zeit oder schon voll? Erfahre den nächsten Termin per E-Mail.", nbtn: "Samstag geht nicht? Nur den nächsten Termin erfahren", nph: "du@beispiel.ch", nok: "Danke! Ich melde mich zum nächsten Spaziergang.", nerr: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.", full: "Dieser Spaziergang ist voll. Hinterlass deine E-Mail für den nächsten.", calApple: "Apple / Outlook", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
+      almost: "Du bist dabei!", waitbtn: "Auf die Warteliste", wlH: "Du bist auf der Warteliste", wlP: "Samstag ist voll. Ich schreibe dir zuerst, wenn ein Platz frei wird.", nopay: "Schau in dein Postfach: eine Bestätigung ist unterwegs.", eSend: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.",
+      tbc: "Datum folgt", legal: "Impressum", nlabel: "Keine Zeit oder schon voll? Erfahre den nächsten Termin per E-Mail.", nbtn: "Samstag geht nicht? Nur den nächsten Termin erfahren", nph: "du@beispiel.ch", nok: "Danke! Ich melde mich zum nächsten Spaziergang.", nerr: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.", full: "Dieser Spaziergang ist voll. Trag dich auf die Warteliste ein, ich schreibe zuerst, wenn ein Platz frei wird.", calApple: "Apple / Outlook", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
     }
   };
   let lang = "en";
@@ -390,16 +391,33 @@ const ROLES = [
 
   if (CONFIG.full) { $("fbtn").hidden = true; $("full").hidden = false; }
 
+  // sign-ups go through /api/signup (limit + waitlist). If it isn't there (no API key yet,
+  // or the page is opened as a file), fall back to MailerLite's own form endpoint.
+  function signup(payload, fallback) {
+    payload.language = lang; payload.company = $("ncompany").value;
+    return fetch(CONFIG.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .catch(() => null)
+      .then(r => {
+        if (!r || r.status === 503 || r.status === 404) return fallback().then(() => payload.mode === "next" ? "next" : "in");
+        return r.json().then(j => { if (!r.ok || !j.ok) throw new Error("signup"); return j.status; });
+      });
+  }
+  // when the walk is full, "count me in" becomes "put me on the waitlist"
+  fetch(CONFIG.api, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+    if (j && j.full && !CONFIG.full) { $("full").hidden = false; $("fbtn").dataset.t = "waitbtn"; $("fbtn").textContent = t("waitbtn"); }
+  }).catch(() => {});
+
   $("nbtn").addEventListener("click", () => {
     const em = $("femail").value.trim(), nm = $("fname").value.trim(), msg = $("nmsg");
     $("err").textContent = "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = t("eMail"); $("femail").focus(); return; }
     $("nbtn").disabled = true;
     if ($("ncompany").value) { msg.textContent = t("nok"); return; }
-    // MailerLite's own form endpoint (reCAPTCHA is off on that form)
-    const fd = new FormData();
-    fd.append("fields[email]", em); if (nm) fd.append("fields[name]", nm); fd.append("fields[language]", lang); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
-    fetch(CONFIG.listForm, { method: "POST", body: fd, mode: "no-cors" })
+    signup({ mode: "next", name: nm, email: em }, () => {
+      const fd = new FormData();
+      fd.append("fields[email]", em); if (nm) fd.append("fields[name]", nm); fd.append("fields[language]", lang); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+      return fetch(CONFIG.listForm, { method: "POST", body: fd, mode: "no-cors" });
+    })
       .then(() => { msg.textContent = t("nok"); })
       .catch(() => { msg.textContent = t("nerr"); })
       .finally(() => { $("nbtn").disabled = false; });
@@ -416,14 +434,22 @@ const ROLES = [
     const nm = $("fname").value.trim(), em = $("femail").value.trim();
     if (!nm) { err.textContent = t("eName"); $("fname").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = t("eMail"); $("femail").focus(); return; }
-    // same MailerLite form as "notify me"; the "walk" field marks a sign-up, so the welcome email confirms the walk
-    const fd = new FormData();
-    fd.append("fields[email]", em); fd.append("fields[name]", nm); fd.append("fields[roles]", roleNames);
-    fd.append("fields[language]", lang); fd.append("fields[walk]", CONFIG.walk.id);
-    fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
     $("fbtn").disabled = true;
-    fetch(CONFIG.listForm, { method: "POST", body: fd, mode: "no-cors" })
-      .then(() => { $("f").style.display = "none"; $("done").classList.add("on"); })
+    signup({ mode: "join", name: nm, email: em, roles: roleNames }, () => {
+      // fallback: MailerLite's form; the "walk" field marks a sign-up
+      const fd = new FormData();
+      fd.append("fields[email]", em); fd.append("fields[name]", nm); fd.append("fields[roles]", roleNames);
+      fd.append("fields[language]", lang); fd.append("fields[walk]", CONFIG.walk.id);
+      fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+      return fetch(CONFIG.listForm, { method: "POST", body: fd, mode: "no-cors" });
+    })
+      .then(status => {
+        if (status === "waitlist") {
+          const h = $("done").querySelector("h3"), p = $("done").querySelector("p");
+          h.dataset.t = "wlH"; h.textContent = t("wlH"); p.dataset.t = "wlP"; p.textContent = t("wlP");
+        }
+        $("f").style.display = "none"; $("done").classList.add("on");
+      })
       .catch(() => { err.textContent = t("eSend"); })
       .finally(() => { $("fbtn").disabled = false; });
   });
