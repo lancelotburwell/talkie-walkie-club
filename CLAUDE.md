@@ -72,6 +72,7 @@ Open `index.html` locally in a browser, or check at 390 × 844 and 1280 × 800. 
 - Fields: `name`, `roles`, `language` (`en`/`de`), `walk` (`2026-12-12`, or `2026-12-12 waitlist`).
 - Automations (each EN/DE by `language`): "12 dec: you're in", "12 dec: waitlist", "notify me: next date" (walk not set). The old "welcome emails (sign-up / notify me, en / de)" is off.
 - Each sign-up sends a push to Lancelot's phone via ntfy (topic in `NTFY_TOPIC`).
+- Private list of sign-ups (in, waitlist, next-date list with name, roles, email): `/api/list?k=<LIST_KEY or NTFY_TOPIC>` (`api/list.js`, reads MailerLite live).
 - New walk: update `WALK` and the group ids in `api/signup.js` (new "in"/"waitlist" groups), `CONFIG.walk.id`, and the dates in the MailerLite emails.
 - The paid Stripe version is saved as git tag `stripe-version`.
 - Claude can reach MailerLite through the MailerLite connector.
