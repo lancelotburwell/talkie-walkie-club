@@ -51,8 +51,15 @@ The page is one Swiss hiking signpost, built after the ASTRA "Handbuch Signalisa
 - Pink (`#e5508f`) for the "How it works" plate, the confirmation note and the painted down-arrows on the pole.
 - Fonts: Fira Sans Condensed (stand-in for ASTRA-Frutiger) and Barlow / Barlow Condensed.
 - Three full-screen sections with scroll snapping: invitation, roles, sign-up.
+- All text is lowercase (CSS `text-transform:lowercase` on body and buttons); only the TALKIE WALKIE CLUB plate is in caps. Typed input stays as typed.
+- How / Why: one pink sign pointing both ways, centred on the pole, "+ how" left and "why +" right; the open one's text drops down full width below. Why text is Lancelot's own words.
 - Lancelot dislikes over-designed changes: change only what's asked, keep the signage look real, no invented sign types.
 
 ## Checking changes
 
 Open `index.html` locally in a browser, or check at 390 × 844 and 1280 × 800. Each section should fit one screen. Push to `main` to deploy.
+
+## Workflow
+
+- `git pull` first (work also happens elsewhere), then edit, commit and push to `main` straight away. Don't ask before pushing.
+- Keep checks quick: one phone + desktop look when layout changes. Never commit the ASTRA handbook PDF.
