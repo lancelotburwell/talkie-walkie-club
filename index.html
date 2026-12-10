@@ -384,6 +384,7 @@ const ROLES = [
       const r = (b.querySelector("b") || b).getBoundingClientRect(); return { b, id, x: r.left + Math.min(r.width, 110) / 2, y: r.top + r.height / 2 + 4 }; };
     const N = spot("navigator"), L = spot("local"); if (!N || !L) return;
     const f = n => Math.round(n * 10) / 10, pt = (x, y) => f(x) + " " + f(y);
+    const r = 34, B = { x: Math.min(L.x, W / 2 - 92), y: L.y - 140 }, o = { x: B.x - 4, y: B.y - r };   // the loop-di-loop, in the empty space above local
     // segments: in from the top left, once round the plate, down to navigator, sharp turn, over to local, sharp turn, out
     const seg = [
       "M" + pt(-30, cy - ry - 70) + " C" + pt(cx - rx - 30, cy - ry - 50) + " " + pt(cx - rx, cy - k * ry * 1.4) + " " + pt(cx - rx, cy),
@@ -393,7 +394,13 @@ const ROLES = [
       "C" + pt(cx - k * rx, cy - ry) + " " + pt(cx - rx - 4, cy - k * ry) + " " + pt(cx - rx - 4, cy + 4),
       "C" + pt(cx - rx - 4, cy + ry + 70) + " " + pt(N.x - 70, N.y - 30) + " " + pt(N.x, N.y),
       "C" + pt(N.x - 30, N.y + 45) + " " + pt(L.x + 80, L.y - 40) + " " + pt(L.x, L.y),
-      "C" + pt(L.x - 35, L.y - 45) + " " + pt(20, L.y - 70) + " " + pt(-60, L.y - 40)
+      // sharp turn up and left, then a loop-di-loop, then off the screen
+      "C" + pt(L.x - 30, L.y - 50) + " " + pt(B.x + 70, B.y + 10) + " " + pt(B.x, B.y),
+      "C" + pt(B.x - k * r, B.y) + " " + pt(o.x - r, o.y + k * r) + " " + pt(o.x - r, o.y),
+      "C" + pt(o.x - r, o.y - k * r) + " " + pt(o.x - k * r, o.y - r) + " " + pt(o.x, o.y - r),
+      "C" + pt(o.x + k * r, o.y - r) + " " + pt(o.x + r, o.y - k * r) + " " + pt(o.x + r, o.y),
+      "C" + pt(o.x + r, o.y + k * r + 4) + " " + pt(o.x + k * r, o.y + r + 6) + " " + pt(o.x - 6, o.y + r + 6),
+      "C" + pt(o.x - 60, o.y + r + 6) + " " + pt(10, o.y + r + 30) + " " + pt(-70, o.y + r + 50)
     ];
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "snake"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("aria-hidden", "true");
@@ -401,7 +408,7 @@ const ROLES = [
     const lenTo = n => { path.setAttribute("d", seg.slice(0, n).join(" ")); return path.getTotalLength(); };
     const atN = lenTo(6), atL = lenTo(7), total = lenTo(seg.length);
     const S = Math.min(320, total * .2);            // length of the snake
-    const D = Math.max(2400, (total + S) / 1.05);    // about 1050 px a second
+    const D = Math.max(3400, (total + S) / .62);     // about 620 px a second
     path.style.strokeDasharray = `${S} ${total + S + 20}`;
     const anim = path.animate([{ strokeDashoffset: S }, { strokeDashoffset: -total }], { duration: D, easing: "linear", fill: "forwards" });
     // the head is at length l after l / (total + S) * D
