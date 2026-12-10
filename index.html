@@ -408,7 +408,7 @@ const ROLES = [
     const lenTo = n => { path.setAttribute("d", seg.slice(0, n).join(" ")); return path.getTotalLength(); };
     const atN = lenTo(6), atL = lenTo(7), total = lenTo(seg.length);
     const S = Math.min(320, total * .2);            // length of the snake
-    const D = Math.max(3000, (total + S) / .8);      // about 800 px a second: quick, but easy to follow
+    const D = Math.max(2500, (total + S) / .95);     // about 950 px a second: snappy, still easy to follow
     path.style.strokeDasharray = `${S} ${total + S + 20}`;
     const anim = path.animate([{ strokeDashoffset: S }, { strokeDashoffset: -total }], { duration: D, easing: "linear", fill: "forwards" });
     // the head is at length l after l / (total + S) * D
