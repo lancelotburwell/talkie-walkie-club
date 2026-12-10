@@ -140,17 +140,9 @@ div.city{cursor:default}div.city:hover{filter:none}
 .pick{background:var(--stone);padding:clamp(36px,5vw,60px) 0}
 .plate{display:grid;justify-items:center;width:min(300px,calc(100% - 32px));margin:0 auto 10px;padding:18px 20px 17px;background:#f6f6f4;color:#111;text-align:center;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
 .plate.bolts::before{left:calc(50% - 6px);top:7px;bottom:7px}
-/* nudge: pink pen circle + arrow when someone signs up without a role */
-.nudge{position:absolute;inset:0;pointer-events:none;display:none;z-index:3}
-.nudge.on{display:block}
-.plate:has(.nudge.on){z-index:5}
-.nudge svg{position:absolute;overflow:visible;fill:none;stroke:#e5508f;stroke-linecap:round;stroke-linejoin:round}
-.nudge .ring{left:-14px;top:-12px;width:calc(100% + 28px);height:calc(100% + 24px)}
-.nudge .ring path{stroke-width:3.5;stroke-dasharray:1 1;animation:loop 1.5s ease-out forwards}
-@keyframes loop{0%{stroke-dashoffset:1;opacity:0}4%{opacity:1}40%{stroke-dashoffset:0}65%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-/* a drawn hand that taps two signs to show how picking works */
-.hand{position:fixed;left:0;top:0;z-index:20;width:120px;height:156px;pointer-events:none;opacity:0;will-change:transform}
-.hand svg{width:100%;height:100%;overflow:visible;fill:#fff;stroke:#e5508f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* reminder when someone signs up without a role: a pink line snakes in, circles the roles plate, taps two signs, leaves */
+.snake{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;overflow:visible}
+.snake path{fill:none;stroke:#e5508f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .tuk{position:fixed;z-index:21;width:40px;height:30px;margin:-34px 0 0 -20px;pointer-events:none;fill:none;stroke:#e5508f;stroke-width:2.5;stroke-linecap:round;animation:tuk .4s ease-out forwards}
 @keyframes tuk{0%{opacity:0;transform:scale(.4)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 .sign.press{transform-origin:left center;animation:signpress .5s cubic-bezier(.3,0,.2,1)}
@@ -176,7 +168,7 @@ div.city{cursor:default}div.city:hover{filter:none}
 @media(max-width:700px){.post{--w:calc(50% + 14px);--h:84px;--tip:32px}.sign{padding:0 calc(var(--tip) + 8px) 0 34px}.sign.l{margin-left:calc(50% + 20px - var(--w));padding:0 34px 0 calc(var(--tip) + 8px)}.sign b{font-size:21px}.sign span{font-size:13px;line-height:1.2;margin-top:2px}}
 </style>
 <section class="pick" aria-labelledby="pickh">
-  <div class="plate on-pole bolts"><b id="pickh" data-t="pick">Which roles suit you?</b><small data-t="pick2">Pick as many as you like: the more, the merrier</small><span class="nudge" id="nudge" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M54 5 C84 3 99 22 98 50 C97 81 76 97 48 96 C19 95 2 78 3 48 C4 19 27 4 62 8"/></svg></span></div>
+  <div class="plate on-pole bolts"><b id="pickh" data-t="pick">Which roles suit you?</b><small data-t="pick2">Pick as many as you like: the more, the merrier</small></div>
   <div class="post" id="post" role="group" aria-label="Roles"></div>
   <button class="cue" type="button" data-to="join" aria-label="Scroll to sign up"><svg viewBox="0 0 145 230" aria-hidden="true"><polygon points="48,0 97,0 97,115 145,115 72.5,230 0,115 48,115" fill="#e5508f"/></svg></button>
 </section>
@@ -367,52 +359,68 @@ const ROLES = [
   }
 
   // reminder when someone signs up without a role:
-  // one pink circle round "which roles suit you?", then a drawn hand taps two signs, then all clear
-  const HAND = '<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M22 64 V15 C22 4 38 4 38 15 V52 C38 44 52 44 52 53 V58 C52 50 65 50 65 59 V64 C65 56 77 56 77 65 V94 C77 110 67 121 52 121 H41 C31 121 25 114 21 106 L8 81 C4 72 13 66 19 73 L22 78 Z"/><path fill="none" d="M27 15 C27 10 33 10 33 15 M38 66 V73 M52 66 V75 M65 70 V78"/></svg>';
+  // a pink line snakes in, circles "which roles suit you?", taps navigator and local with a sharp turn, and leaves
   let nudgeRun = 0;
   function stopNudge(){
     nudgeRun++;
-    document.querySelectorAll(".hand,.tuk").forEach(x => x.remove());
+    document.querySelectorAll(".snake,.tuk").forEach(x => x.remove());
     document.querySelectorAll(".sign.press").forEach(x => x.classList.remove("press"));
-    $("nudge").classList.remove("on");
     render();
   }
   async function nudge(){
     stopNudge();
     const run = nudgeRun, alive = () => run === nudgeRun;
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, n = $("nudge");
+    const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
     document.querySelector(".pick").scrollIntoView({behavior: calm ? "auto" : "smooth"});
-    await wait(calm ? 0 : 650); if (!alive()) return;
-    n.classList.add("on"); document.querySelector(".sign").focus({preventScroll: true});
-    if (calm) { await wait(3000); if (alive()) stopNudge(); return; }
-    await wait(1350); if (!alive()) return;
-    n.classList.remove("on");
+    await wait(calm ? 0 : 700); if (!alive()) return;
+    document.querySelector(".sign").focus({preventScroll: true});
+    if (calm) return;
 
-    // the hand: fingertip sits at (36, 5) inside the 120 x 156 box
-    const h = document.createElement("div"); h.className = "hand"; h.innerHTML = HAND; document.body.append(h);
-    const FX = 36, FY = 5;
-    const pos = (x, y, s = 1, o = 1) => ({ transform: `translate(${x - FX}px,${y - FY}px) scale(${s})`, transformOrigin: `${FX}px ${FY}px`, opacity: o });
-    let cur = pos(innerWidth + 40, innerHeight + 40, 1, 0);
-    const go = async (to, ms, easing) => { const a = h.animate([cur, to], { duration: ms, easing, fill: "forwards" }); cur = to; await a.finished.catch(() => {}); };
-    for (const id of ["navigator", "local"]) {
-      const b = document.querySelector(`.sign[data-id="${id}"]`); if (!b) continue;
-      const r = (b.querySelector("b") || b).getBoundingClientRect();
-      const x = r.left + Math.min(r.width, 120) / 2, y = r.top + r.height / 2 + 4;
-      await go(pos(x + 10, y + 34), 620, "cubic-bezier(.25,.8,.3,1)"); if (!alive()) return;   // reach over
-      await go(pos(x, y, .96), 110, "cubic-bezier(.5,0,.9,.6)"); if (!alive()) return;        // tuk
-      b.classList.add("press"); b.dataset.tip = tipOf(id); b.setAttribute("aria-pressed", "true");
-      const t = document.createElementNS("http://www.w3.org/2000/svg", "svg"); t.setAttribute("class", "tuk"); t.setAttribute("viewBox", "0 0 40 30");
-      t.innerHTML = '<path d="M8 22 L3 15 M20 18 V8 M32 22 L37 15"/>'; t.style.left = x + "px"; t.style.top = y + "px"; document.body.append(t);
-      setTimeout(() => t.remove(), 450);
-      await go(pos(x + 6, y + 22), 200, "cubic-bezier(.2,.7,.3,1)"); if (!alive()) return;     // lift
-      await wait(200); b.classList.remove("press"); if (!alive()) return;
-    }
-    await go(pos(innerWidth + 40, innerHeight + 60, 1, 0), 560, "cubic-bezier(.5,0,.75,.4)"); if (!alive()) return;
-    h.remove();
-    await wait(500); if (!alive()) return;
+    const W = innerWidth, H = innerHeight, k = .5523;
+    const P = document.querySelector(".pick .plate").getBoundingClientRect();
+    const cx = P.left + P.width / 2, cy = P.top + P.height / 2, rx = P.width / 2 + 14, ry = P.height / 2 + 13;
+    const spot = id => { const b = document.querySelector(`.sign[data-id="${id}"]`); if (!b) return null;
+      const r = (b.querySelector("b") || b).getBoundingClientRect(); return { b, id, x: r.left + Math.min(r.width, 110) / 2, y: r.top + r.height / 2 + 4 }; };
+    const N = spot("navigator"), L = spot("local"); if (!N || !L) return;
+    const f = n => Math.round(n * 10) / 10, pt = (x, y) => f(x) + " " + f(y);
+    // segments: in from the top left, once round the plate, down to navigator, sharp turn, over to local, sharp turn, out
+    const seg = [
+      "M" + pt(-30, cy - ry - 70) + " C" + pt(cx - rx - 30, cy - ry - 50) + " " + pt(cx - rx, cy - k * ry * 1.4) + " " + pt(cx - rx, cy),
+      "C" + pt(cx - rx, cy + k * ry) + " " + pt(cx - k * rx, cy + ry) + " " + pt(cx, cy + ry),
+      "C" + pt(cx + k * rx, cy + ry) + " " + pt(cx + rx, cy + k * ry) + " " + pt(cx + rx, cy),
+      "C" + pt(cx + rx, cy - k * ry) + " " + pt(cx + k * rx, cy - ry) + " " + pt(cx, cy - ry),
+      "C" + pt(cx - k * rx, cy - ry) + " " + pt(cx - rx - 4, cy - k * ry) + " " + pt(cx - rx - 4, cy + 4),
+      "C" + pt(cx - rx - 4, cy + ry + 70) + " " + pt(N.x - 70, N.y - 30) + " " + pt(N.x, N.y),
+      "C" + pt(N.x - 30, N.y + 45) + " " + pt(L.x + 80, L.y - 40) + " " + pt(L.x, L.y),
+      "C" + pt(L.x - 35, L.y - 45) + " " + pt(20, L.y - 70) + " " + pt(-60, L.y - 40)
+    ];
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "snake"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(NS, "path"); svg.append(path); document.body.append(svg);
+    const lenTo = n => { path.setAttribute("d", seg.slice(0, n).join(" ")); return path.getTotalLength(); };
+    const atN = lenTo(6), atL = lenTo(7), total = lenTo(seg.length);
+    const S = Math.min(320, total * .2);            // length of the snake
+    const D = Math.max(2400, (total + S) / 1.05);    // about 1050 px a second
+    path.style.strokeDasharray = `${S} ${total + S + 20}`;
+    const anim = path.animate([{ strokeDashoffset: S }, { strokeDashoffset: -total }], { duration: D, easing: "linear", fill: "forwards" });
+    // the head is at length l after l / (total + S) * D
+    await wait(atN / (total + S) * D); if (!alive()) return;
+    await tap0(N);
+    await wait((atL - atN) / (total + S) * D); if (!alive()) return;
+    await tap0(L);
+    await anim.finished.catch(() => {}); if (!alive()) return;
+    svg.remove();
+    await wait(600); if (!alive()) return;
     document.querySelectorAll(".sign[aria-pressed=true]").forEach(x => { if (!picked.has(x.dataset.id)) x.setAttribute("aria-pressed", "false"); });
     await wait(300); if (alive()) stopNudge();
+
+    function tap0(q){
+      q.b.classList.add("press"); q.b.dataset.tip = tipOf(q.id); q.b.setAttribute("aria-pressed", "true");
+      const t = document.createElementNS(NS, "svg"); t.setAttribute("class", "tuk"); t.setAttribute("viewBox", "0 0 40 30");
+      t.innerHTML = '<path d="M8 22 L3 15 M20 18 V8 M32 22 L37 15"/>'; t.style.left = q.x + "px"; t.style.top = q.y + "px"; document.body.append(t);
+      setTimeout(() => t.remove(), 450); setTimeout(() => q.b.classList.remove("press"), 520);
+    }
   }
 
   $("post").addEventListener("click", e => {
