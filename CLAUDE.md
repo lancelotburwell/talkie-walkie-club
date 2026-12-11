@@ -74,6 +74,6 @@ Open `index.html` locally in a browser, or check at 390 × 844 and 1280 × 800. 
 - Each sign-up sends a push to Lancelot's phone via ntfy (topic in `NTFY_TOPIC`).
 - Private list of sign-ups (in, waitlist, next-date list with name, roles, email): `/api/list?k=<LIST_KEY or NTFY_TOPIC>` (`api/list.js`, reads MailerLite live).
 - New walk: update `WALK` and the group ids in `api/signup.js` (new "in"/"waitlist" groups), `CONFIG.walk.id`, and the dates in the MailerLite emails.
-- The day before a walk: the invite with the meeting point goes out as one MailerLite campaign per role group (wanderer, navigator). Template and style notes: `emails/walk-invite.md` (kept off the live site by `.vercelignore`). Every sign-up first gets the welcome email ("you're in"); late sign-ups also get the invite 10 minutes later from a separate automation ("12 dec: invite for late sign-ups"). Switch that off after the walk.
+- The day before a walk: the invite with the meeting point goes out as one MailerLite campaign per role group (wanderer, navigator). Template and style notes: `emails/walk-invite.md` (kept off the live site by `.vercelignore`). Every sign-up first gets the welcome email ("you're in"); late sign-ups also get the invite at 18:00 the evening before (or at once if they join after that) from a separate automation ("12 dec: invite for late sign-ups"). Switch that off after the walk.
 - The paid Stripe version is saved as git tag `stripe-version`.
 - Claude can reach MailerLite through the MailerLite connector.
