@@ -9,7 +9,7 @@ First used for the first walk, Saturday 12 December 2026 (Milchbuck, see below).
 2. In MailerLite: one group per role for the walk (e.g. "12 dec: wanderer", "12 dec: navigator"), add people.
 3. One campaign per role group, from talkiewalkieclub@gmail.com, sender name "Lancelot · Talkie Walkie Club".
 4. Check every first name in MailerLite first (no full names, capital first letter): the email starts with "Hi {$name},".
-5. Also put the invite into the automation "you're in" (EN and DE), so anyone who signs up after it goes out gets it straight away.
+5. Keep the welcome email ("you're in" automation) as it is. For late sign-ups, a separate automation sends the invite 10 minutes after they join the "in" group (for 12 Dec: "12 dec: invite for late sign-ups (en / de)"). Make one per walk and switch the old one off.
 
 ## Style
 
