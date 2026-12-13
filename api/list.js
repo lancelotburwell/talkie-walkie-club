@@ -31,7 +31,7 @@ function table(rows, numbered) {
       const f = s.fields || {};
       const when = String(s.subscribed_at || s.created_at || "").slice(5, 16);
       return "<tr>" + (numbered ? "<td>" + (i + 1) + "</td>" : "") +
-        "<td><b>" + esc(f.name) + "</b></td><td>" + esc(f.roles) + "</td>" +
+        "<td><b>" + esc(f.name) + "</b>" + (f.about ? '<span class="about">' + esc(f.about) + "</span>" : "") + "</td><td>" + esc(f.roles) + "</td>" +
         '<td><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + "</a></td><td>" + esc(f.language) + "</td><td>" + esc(when) + "</td></tr>";
     }).join("") + "</table>";
 }
@@ -58,7 +58,7 @@ h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px;padding:6px
 h2.w{background:#e5508f;color:#fff}h2.n{background:#fff}
 .sub{color:#666;margin:0 0 4px}table{border-collapse:collapse;width:100%;background:#fff}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e5e5e5;vertical-align:top}th{font-weight:600;color:#666;font-size:13px}
-td a{color:#222;text-transform:none}.none{color:#888}details{margin-top:8px;font-size:13px;color:#555}details p{text-transform:none;word-break:break-all}
+td a{color:#222;text-transform:none}.about{display:block;color:#555;text-transform:none;margin-top:2px}.none{color:#888}details{margin-top:8px;font-size:13px;color:#555}details p{text-transform:none;word-break:break-all}
 @media(max-width:600px){th:nth-child(n+5),td:nth-child(n+5){display:none}table{font-size:14px}}
 </style></head><body>
 <h1>talkie walkie club · sign-ups</h1>

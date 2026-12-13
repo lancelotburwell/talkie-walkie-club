@@ -3,7 +3,7 @@
 // Without it, it answers 503 and the page falls back to MailerLite's own form endpoint.
 //
 // GET  /api/signup  -> { count, cap, full }
-// POST /api/signup  { mode: "join" | "next", name, email, roles, language }
+// POST /api/signup  { mode: "join" | "next", name, email, roles, about, language }
 //   join: the first CAP people go to the "in" group (MailerLite emails "you're in"),
 //         everyone after that to the "waitlist" group (MailerLite emails "sorry, it's full").
 //   next: just "walk updates" (MailerLite emails "you're on the list").
@@ -72,6 +72,7 @@ module.exports = async (req, res) => {
     }
     const name = String(d.name || "").trim().slice(0, 60);
     const roles = String(d.roles || "").trim().slice(0, 200);
+    const about = String(d.about || "").replace(/\s+/g, " ").trim().slice(0, 200);   // one sentence, shared only with the others on the walk
     const language = d.language === "de" ? "de" : "en";
 
     if (d.mode === "next") {
@@ -90,7 +91,7 @@ module.exports = async (req, res) => {
     const groups = existing.ok ? ((existing.json.data || {}).groups || []).map(g => String(g.id)) : [];
     const status = groups.includes(GROUP_IN) || (await countIn()) < CAP ? "in" : "waitlist";
 
-    const fields = { name, roles, language, walk: status === "in" ? WALK : WALK + " waitlist" };
+    const fields = { name, roles, about, language, walk: status === "in" ? WALK : WALK + " waitlist" };
     const r = await ml("/subscribers", {
       method: "POST",
       body: JSON.stringify({ email, fields, groups: [GROUP_UPDATES, status === "in" ? GROUP_IN : GROUP_WAIT] }),
@@ -98,7 +99,7 @@ module.exports = async (req, res) => {
     if (!r.ok) throw new Error("join failed: " + r.status);
     if (status === "in") {
       const n = await countIn().catch(() => null);
-      await notify("new sign-up", name + " is in" + (n ? " (" + n + " of " + CAP + ")" : "") + (roles ? " - " + roles : ""));
+      await notify("new sign-up", name + " is in" + (n ? " (" + n + " of " + CAP + ")" : "") + (roles ? " - " + roles : "") + (about ? "\n" + about : ""));
     } else {
       await notify("waitlist", name + " is on the waitlist" + (roles ? " - " + roles : ""));
     }
