@@ -8,11 +8,11 @@
 //         everyone after that to the "waitlist" group (MailerLite emails "sorry, it's full").
 //   next: just "walk updates" (MailerLite emails "you're on the list").
 
-const WALK = "2026-12-12";          // same as CONFIG.walk.id in index.html
+const WALK = "2026-12-19";          // same as CONFIG.walk.id in index.html
 const CAP = 8;                      // spots for this walk
 const GROUP_UPDATES = "206146828697077266"; // walk updates (everyone)
-const GROUP_IN = "206343641974703954";      // 12 dec: in
-const GROUP_WAIT = "206343642605946775";    // 12 dec: waitlist
+const GROUP_IN = "206758957720536455";      // 19 dec: in
+const GROUP_WAIT = "206758958461879716";    // 19 dec: waitlist
 
 const API = "https://connect.mailerlite.com/api";
 

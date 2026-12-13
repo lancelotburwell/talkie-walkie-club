@@ -2,10 +2,10 @@
 // The secret is LIST_KEY in Vercel (falls back to NTFY_TOPIC). Reads MailerLite live, stores nothing.
 
 const GROUP_UPDATES = "206146828697077266"; // walk updates (everyone)
-const GROUP_IN = "206343641974703954";      // 12 dec: in
-const GROUP_WAIT = "206343642605946775";    // 12 dec: waitlist
+const GROUP_IN = "206758957720536455";      // 19 dec: in
+const GROUP_WAIT = "206758958461879716";    // 19 dec: waitlist
 const CAP = 8;
-const WALK_NAME = "saturday 12 december, 14:00";
+const WALK_NAME = "saturday 19 december, 14:00";
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talkie Walkie Club</title>
-<meta name="description" content="Fancy a walk with people you haven't met yet? Small group walks in Zürich, about an hour. First walk Saturday 12 December, 14:00.">
+<meta name="description" content="Fancy a walk with people you haven't met yet? Small group walks in Zürich, about an hour. Next walk Saturday 19 December, 14:00.">
 <meta property="og:title" content="Talkie Walkie Club · Zürich">
-<meta property="og:description" content="Fancy a walk with people you haven't met yet? First walk: Saturday 12 December, 14:00, Zürich. Free.">
+<meta property="og:description" content="Fancy a walk with people you haven't met yet? Next walk: Saturday 19 December, 14:00, Zürich. Free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://talkiewalkie.club/">
 <meta property="og:image" content="https://talkiewalkie.club/og.png?v=2">
@@ -220,7 +220,7 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
   <div class="board on-pole bolts">
     <h2 id="joinh" data-t="signup">Sign up</h2>
     <p class="chosen" id="chosen">Pick your roles on the signpost first. As many as you like.</p>
-    <p class="rows"><span data-t="first">First walk</span><b id="w-when"></b><span class="cal"><a href="walk.ics" id="cal-ics" data-t="calApple">Apple / Outlook</a><span aria-hidden="true"> · </span><a id="cal-g" target="_blank" rel="noopener">Google Calendar</a></span><small data-t="mailnote"></small></p>
+    <p class="rows"><span data-t="first">Next walk</span><b id="w-when"></b><span class="cal"><a href="walk.ics" id="cal-ics" data-t="calApple">Apple / Outlook</a><span aria-hidden="true"> · </span><a id="cal-g" target="_blank" rel="noopener">Google Calendar</a></span><small data-t="mailnote"></small></p>
     <form id="f" novalidate>
       <p class="err" id="err" role="alert"></p>
       <div><label for="fname" data-t="fname">First name</label><input id="fname" type="text" autocomplete="given-name" required></div>
@@ -249,10 +249,10 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     api: "/api/signup",   // counts sign-ups: the first 8 are in, then waitlist (api/signup.js); without an API key it falls back to listForm
     full: false,   // set to true to close sign-up by hand: hides "count me in", keeps "just tell me the next date"
     walk: {
-      when: { en: "Saturday 12 December, 14:00", de: "Samstag, 12. Dezember, 14:00" },
-      id: "2026-12-12",   // sent to MailerLite as the "walk" field; marks a sign-up so the welcome email confirms the walk
-      short: { en: "Sat\u00a012\u00a0Dec · 14:00 · Zürich · free", de: "Sa\u00a012.\u00a0Dez · 14:00 · Zürich · gratis" },
-      start: "20261212T130000Z", end: "20261212T140000Z"   // UTC, for the calendar links
+      when: { en: "Saturday 19 December, 14:00", de: "Samstag, 19. Dezember, 14:00" },
+      id: "2026-12-19",   // sent to MailerLite as the "walk" field; marks a sign-up so the welcome email confirms the walk
+      short: { en: "Sat\u00a019\u00a0Dec · 14:00 · Zürich · free", de: "Sa\u00a019.\u00a0Dez · 14:00 · Zürich · gratis" },
+      start: "20261219T130000Z", end: "20261219T140000Z"   // UTC, for the calendar links
     }
   };
 
@@ -277,7 +277,7 @@ const ROLES = [
       navigator: "Keeps us heading the right way", welcomer: "The first friendly face", local: "Shows us one thing they like",
       newcomer: "New in town, full of questions", patron: "Buys the first round of coffee", photographer: "Takes a few photos along the way", wanderer: "Here for the walk and the chat",
       joinbtn: "Join the walk", nextd: "Can't make Saturday? Get the next date",
-      signup: "Sign up", first: "First walk", mailnote: "I'll confirm by Friday 18:00 and email the exact meeting point.",
+      signup: "Sign up", first: "Next walk", mailnote: "I'll confirm by Friday 18:00 and email the exact meeting point.",
       fname: "First name", email: "Email", pay: "Count me in",
      
       none: "Pick your roles on the signpost first. As many as you like.", some: "You're coming as: ",
@@ -295,7 +295,7 @@ const ROLES = [
       navigator: "Hält uns auf Kurs", welcomer: "Das erste Lächeln", local: "Zeigt uns etwas, das er/sie mag",
       newcomer: "Neu hier, voller Fragen", patron: "Lädt zum Kaffee ein", photographer: "Macht unterwegs ein paar Fotos", wanderer: "Nur zum Laufen und Plaudern",
       joinbtn: "Mitkommen", nextd: "Samstag geht nicht? Nächsten Termin erfahren",
-      signup: "Anmelden", first: "Erster Spaziergang", mailnote: "Ich bestätige bis Freitag 18:00 und schicke den genauen Treffpunkt per E-Mail.",
+      signup: "Anmelden", first: "Nächster Spaziergang", mailnote: "Ich bestätige bis Freitag 18:00 und schicke den genauen Treffpunkt per E-Mail.",
       fname: "Vorname", email: "E-Mail", pay: "Ich bin dabei",
       none: "Wähle zuerst oben deine Rollen. So viele du magst.", some: "Du kommst als: ",
       eRole: "Wähle mindestens eine Rolle.", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",

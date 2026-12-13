@@ -68,9 +68,9 @@ Open `index.html` locally in a browser, or check at 390 × 844 and 1280 × 800. 
 
 - The first walk is free. One form (first name, email) with two buttons: "count me in" and "i can't make it, i'd love to join the next one".
 - Both go to `api/signup.js` (Vercel function, env vars `MAILERLITE_API_KEY` and `NTFY_TOPIC` set in Vercel). If the function answers 503 (no key) the page falls back to the MailerLite form "stay posted" (`CONFIG.listForm`).
-- Limit: `CAP = 8` in `api/signup.js`. The first 8 go to group "12 dec: in", later ones to "12 dec: waitlist"; everyone also joins "walk updates". When full, the page shows "this walk is full" and the button becomes "put me on the waitlist".
-- Fields: `name`, `roles`, `language` (`en`/`de`), `walk` (`2026-12-12`, or `2026-12-12 waitlist`).
-- Automations (each EN/DE by `language`): "12 dec: you're in", "12 dec: waitlist", "notify me: next date" (walk not set). The old "welcome emails (sign-up / notify me, en / de)" is off.
+- Limit: `CAP = 8` in `api/signup.js`. The first 8 go to group "19 dec: in", later ones to "19 dec: waitlist"; everyone also joins "walk updates". When full, the page shows "this walk is full" and the button becomes "put me on the waitlist".
+- Fields: `name`, `roles`, `language` (`en`/`de`), `walk` (`2026-12-19`, or `2026-12-19 waitlist`).
+- Automations (each EN/DE by `language`): "19 dec: you're in", "19 dec: waitlist", "notify me: next date" (walk not set). The old "welcome emails (sign-up / notify me, en / de)" is off.
 - Each sign-up sends a push to Lancelot's phone via ntfy (topic in `NTFY_TOPIC`).
 - Private list of sign-ups (in, waitlist, next-date list with name, roles, email): `/api/list?k=<LIST_KEY or NTFY_TOPIC>` (`api/list.js`, reads MailerLite live).
 - New walk: update `WALK` and the group ids in `api/signup.js` (new "in"/"waitlist" groups), `CONFIG.walk.id`, and the dates in the MailerLite emails.
