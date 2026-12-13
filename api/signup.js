@@ -3,13 +3,14 @@
 // Without it, it answers 503 and the page falls back to MailerLite's own form endpoint.
 //
 // GET  /api/signup  -> { count, cap, full }
-// POST /api/signup  { mode: "join" | "next", name, email, roles, about, language }
+// POST /api/signup  { mode: "join" | "next", name, email, roles, days, about, language }
 //   join: the first CAP people go to the "in" group (MailerLite emails "you're in"),
 //         everyone after that to the "waitlist" group (MailerLite emails "sorry, it's full").
 //   next: just "walk updates" (MailerLite emails "you're on the list").
 
-const WALK = "2026-12-19";          // same as CONFIG.walk.id in index.html
-const CAP = 8;                      // spots for this walk
+const WALK = "2026-12-18/20";       // same as CONFIG.walk.id in index.html
+const DAYS = ["fri", "sat", "sun"]; // days people can tick (same as CONFIG.walk.days); [] = one fixed date
+const CAP = 18;                     // spots for this walk (8 for one fixed date; higher while people pick days)
 const GROUP_UPDATES = "206146828697077266"; // walk updates (everyone)
 const GROUP_IN = "206758957720536455";      // 19 dec: in
 const GROUP_WAIT = "206758958461879716";    // 19 dec: waitlist
@@ -72,6 +73,7 @@ module.exports = async (req, res) => {
     }
     const name = String(d.name || "").trim().slice(0, 60);
     const roles = String(d.roles || "").trim().slice(0, 200);
+    const days = String(d.days || "").split(",").map(s => s.trim()).filter(s => DAYS.includes(s)).join(", ");
     const about = String(d.about || "").replace(/\s+/g, " ").trim().slice(0, 200);   // one sentence, shared only with the others on the walk
     const language = d.language === "de" ? "de" : "en";
 
@@ -85,13 +87,14 @@ module.exports = async (req, res) => {
     }
 
     if (!name) return res.status(400).json({ ok: false, error: "name" });
+    if (DAYS.length && !days) return res.status(400).json({ ok: false, error: "days" });
 
     // someone already in stays in; everyone else gets a spot while there are spots
     const existing = await ml("/subscribers/" + encodeURIComponent(email));
     const groups = existing.ok ? ((existing.json.data || {}).groups || []).map(g => String(g.id)) : [];
     const status = groups.includes(GROUP_IN) || (await countIn()) < CAP ? "in" : "waitlist";
 
-    const fields = { name, roles, about, language, walk: status === "in" ? WALK : WALK + " waitlist" };
+    const fields = { name, roles, days, about, language, walk: status === "in" ? WALK : WALK + " waitlist" };
     const r = await ml("/subscribers", {
       method: "POST",
       body: JSON.stringify({ email, fields, groups: [GROUP_UPDATES, status === "in" ? GROUP_IN : GROUP_WAIT] }),
@@ -99,7 +102,7 @@ module.exports = async (req, res) => {
     if (!r.ok) throw new Error("join failed: " + r.status);
     if (status === "in") {
       const n = await countIn().catch(() => null);
-      await notify("new sign-up", name + " is in" + (n ? " (" + n + " of " + CAP + ")" : "") + (roles ? " - " + roles : "") + (about ? "\n" + about : ""));
+      await notify("new sign-up", name + " is in" + (n ? " (" + n + " of " + CAP + ")" : "") + (roles ? " - " + roles : "") + (days ? " - " + days : "") + (about ? "\n" + about : ""));
     } else {
       await notify("waitlist", name + " is on the waitlist" + (roles ? " - " + roles : ""));
     }

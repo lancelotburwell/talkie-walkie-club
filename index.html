@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talkie Walkie Club</title>
-<meta name="description" content="Fancy a walk with people you haven't met yet? Small group walks in Zürich, about an hour. Next walk Saturday 19 December, 14:00.">
+<meta name="description" content="Fancy a walk with people you haven't met yet? Small group walks in Zürich, about an hour. Next walk Friday 18, Saturday 19 or Sunday 20 December, 14:00.">
 <meta property="og:title" content="Talkie Walkie Club · Zürich">
-<meta property="og:description" content="Fancy a walk with people you haven't met yet? Next walk: Saturday 19 December, 14:00, Zürich. Free.">
+<meta property="og:description" content="Fancy a walk with people you haven't met yet? Next walk: Friday 18, Saturday 19 or Sunday 20 December, 14:00, Zürich. Free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://talkiewalkie.club/">
 <meta property="og:image" content="https://talkiewalkie.club/og.png?v=2">
@@ -179,16 +179,23 @@ div.city{cursor:default}div.city:hover{filter:none}
 .board{width:min(480px,100%);margin:0 auto;padding:30px clamp(20px,4vw,34px) 28px;background:#f7f7f5;color:#111;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06)}
 .board.bolts::before{left:calc(50% - 6px);top:10px;bottom:10px}
 .board h2{margin:0 0 4px;font:500 30px/1.1 "Fira Sans Condensed",sans-serif;text-align:center}
-.chosen{margin:0 0 22px;text-align:center;font:400 16px/1.35 "Fira Sans Condensed",sans-serif;color:#444}
+.chosen{margin:0 0 16px;text-align:center;font:400 16px/1.35 "Fira Sans Condensed",sans-serif;color:#444}
 .chosen strong{color:#111;font-weight:600}
-.rows{margin:0 0 24px;padding:14px 0;border-top:1.5px solid #111;border-bottom:1.5px solid #111;display:grid;justify-items:center;gap:2px;text-align:center;font:400 17px/1.3 "Fira Sans Condensed",sans-serif}
+.rows{margin:0 0 18px;padding:10px 0;border-top:1.5px solid #111;border-bottom:1.5px solid #111;display:grid;justify-items:center;gap:2px;text-align:center;font:400 17px/1.3 "Fira Sans Condensed",sans-serif}
 .rows .cal{font-size:14px;color:#555}
 .rows .cal::before{content:"+ ";}
 .rows .cal a{color:#111;text-decoration:underline;text-underline-offset:3px}
 .rows b{font-weight:500;font-size:24px}
-.rows small{margin-top:10px;padding:6px 12px;background:#e5508f;color:#111;border-radius:2px;font-size:14px;white-space:nowrap;line-height:1.4}
+.rows small{margin-top:10px;padding:6px 12px;background:#e5508f;color:#111;border-radius:2px;font-size:14px;line-height:1.4}
+.days{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.rows .day{position:relative;margin:0;font:500 16px/1 "Fira Sans Condensed",sans-serif;cursor:pointer}
+.day input{position:absolute;opacity:0;width:1px;height:1px}
+.day span{display:flex;align-items:center;min-height:34px;padding:0 14px;border:1.5px solid #111;border-radius:2px;background:#fff}
+.day input:checked+span{background:var(--y)}
+.day input:checked+span::before{content:"\2713\00a0"}
+.day input:focus-visible+span{outline:3px solid #111;outline-offset:2px}
 @media(max-width:480px){.rows small{white-space:normal}}
-.board form{display:grid;gap:16px}
+.board form{display:grid;gap:12px}
 @media(min-width:701px){.board form{grid-template-columns:1fr 1fr}.board form>*{grid-column:1/-1}.board form>.half{grid-column:auto}}
 label{display:block;margin-bottom:5px;font:500 16px/1.2 "Fira Sans Condensed",sans-serif}
 input[type=text],input[type=email]{width:100%;font:inherit;font-size:16px;padding:11px 12px;min-height:46px;border:1.5px solid #bdbab2;border-radius:2px;background:#fff;color:#111}
@@ -216,14 +223,14 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
 @keyframes okpop{from{opacity:0;transform:translateY(6px) scale(.94)}}
 .full{margin:0 0 4px;padding:10px 12px;background:#111;color:#f7f7f5;text-align:center;font:500 17px/1.3 "Fira Sans Condensed",sans-serif;border-radius:2px}
 .contact a{color:#555}
-.contact{margin:18px 0 0;text-align:center;font:400 14px/1.3 "Fira Sans Condensed",sans-serif;color:#555}
-@media(max-width:700px){.join{padding-left:12px;padding-right:12px}.chosen{margin-bottom:14px}.rows{margin-bottom:16px}.board form{gap:12px}.board label{margin-bottom:3px}.hint{margin-top:3px}}
+.contact{margin:12px 0 0;text-align:center;font:400 14px/1.3 "Fira Sans Condensed",sans-serif;color:#555}
+@media(max-width:700px){.join{padding-left:12px;padding-right:12px}.chosen{margin-bottom:14px}.rows{margin-bottom:16px}.board label{margin-bottom:3px}.hint{margin-top:3px}.rows small{margin-top:8px}}
 </style>
 <section class="join" id="join" aria-labelledby="joinh">
   <div class="board on-pole bolts">
     <h2 id="joinh" data-t="signup">Sign up</h2>
     <p class="chosen" id="chosen">Pick your roles on the signpost first. As many as you like.</p>
-    <p class="rows"><span data-t="first">Next walk</span><b id="w-when"></b><span class="cal"><a href="walk.ics" id="cal-ics" data-t="calApple">Apple / Outlook</a><span aria-hidden="true"> · </span><a id="cal-g" target="_blank" rel="noopener">Google Calendar</a></span><small data-t="mailnote"></small></p>
+    <p class="rows"><span data-t="first">Next walk</span><b id="w-when"></b><span class="days" id="days" role="group"></span><span class="cal"><a href="walk.ics" id="cal-ics" data-t="calApple">Apple / Outlook</a><span aria-hidden="true"> · </span><a id="cal-g" target="_blank" rel="noopener">Google Calendar</a></span><small data-t="mailnote"></small></p>
     <form id="f" novalidate>
       <p class="err" id="err" role="alert"></p>
       <div class="half"><label for="fname" data-t="fname">First name</label><input id="fname" type="text" autocomplete="given-name" required></div>
@@ -253,10 +260,12 @@ input:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:#
     api: "/api/signup",   // counts sign-ups: the first 8 are in, then waitlist (api/signup.js); without an API key it falls back to listForm
     full: false,   // set to true to close sign-up by hand: hides "count me in", keeps "just tell me the next date"
     walk: {
-      when: { en: "Saturday 19 December, 14:00", de: "Samstag, 19. Dezember, 14:00" },
-      id: "2026-12-19",   // sent to MailerLite as the "walk" field; marks a sign-up so the welcome email confirms the walk
-      short: { en: "Sat\u00a019\u00a0Dec · 14:00 · Zürich · free", de: "Sa\u00a019.\u00a0Dez · 14:00 · Zürich · gratis" },
-      start: "20261219T130000Z", end: "20261219T140000Z"   // UTC, for the calendar links
+      when: { en: "18–20 December, 14:00", de: "18.–20. Dezember, 14:00" },
+      id: "2026-12-18/20",   // sent to MailerLite as the "walk" field; marks a sign-up so the welcome email confirms the walk
+      short: { en: "Fri–Sun\u00a018–20\u00a0Dec · 14:00 · Zürich · free", de: "Fr–So\u00a018.–20.\u00a0Dez · 14:00 · Zürich · gratis" },
+      start: "", end: "",   // UTC, for the calendar links (e.g. "20261219T130000Z"); empty hides them while the day is open
+      // days people can tick; empty list = one fixed date. I pick the day once enough people can make it.
+      days: [{ id: "fri", en: "Fri 18", de: "Fr 18." }, { id: "sat", en: "Sat 19", de: "Sa 19." }, { id: "sun", en: "Sun 20", de: "So 20." }]
     }
   };
 
@@ -280,13 +289,13 @@ const ROLES = [
       pick: "Which roles suit you?", pick2: "Pick as many as you like: the more, the merrier",
       navigator: "Keeps us heading the right way", welcomer: "The first friendly face", local: "Shows us one thing they like",
       newcomer: "New in town, full of questions", patron: "Buys the first round of coffee", photographer: "Takes a few photos along the way", wanderer: "Here for the walk and the chat",
-      joinbtn: "Join the walk", nextd: "Can't make Saturday? Get the next date",
-      signup: "Sign up", first: "Next walk", mailnote: "I'll confirm by Friday 18:00 and email the exact meeting point.",
+      joinbtn: "Join the walk", nextd: "Can't make any of these days? Get the next date",
+      signup: "Sign up", first: "Next walk", mailnote: "Tick every day that works. I'll fix the day and email you the meeting point.", days: "Days that work for you", eDay: "Tick at least one day that works.",
       fname: "First name", email: "Email", about: "One sentence about you (optional)", aboutph: "e.g. New in Zürich, love good coffee", abouth: "I'll share it only with the others on your walk.", pay: "Count me in",
      
       none: "Pick your roles on the signpost first. As many as you like.", some: "You're coming as: ",
       eRole: "Pick at least one role on the signpost.", eName: "Add your first name.", eMail: "That email doesn't look right.",
-      almost: "You're in!", waitbtn: "Put me on the waitlist", wlH: "You're on the waitlist", wlP: "Saturday is full. I'll email you first if a spot opens up.", nopay: "Check your inbox: a confirmation email is on its way.", eSend: "That didn't work. Try again, or email me.",
+      almost: "You're in!", waitbtn: "Put me on the waitlist", wlH: "You're on the waitlist", wlP: "This walk is full. I'll email you first if a spot opens up.", nopay: "Check your inbox: a confirmation email is on its way.", eSend: "That didn't work. Try again, or email me.",
       tbc: "Date to come", legal: "Legal notice & privacy", nlabel: "Can't make it, or is it full? Get the next date by email.", nbtn: "I can't make it, I'd love to join the next one", nph: "you@example.com", nok: "Thanks! I'll let you know about the next walk.", nerr: "That didn't work. Try again, or email me.", full: "This walk is full. Join the waitlist and I'll write first if a spot opens.", calApple: "Apple / Outlook", toRoles: "Scroll to the roles", toJoin: "Scroll to sign up"
     },
     de: {
@@ -298,12 +307,12 @@ const ROLES = [
       pick: "Welche Rollen passen?", pick2: "Wähle so viele du magst: je mehr, desto lustiger",
       navigator: "Hält uns auf Kurs", welcomer: "Das erste Lächeln", local: "Zeigt uns etwas, das er/sie mag",
       newcomer: "Neu hier, voller Fragen", patron: "Lädt zum Kaffee ein", photographer: "Macht unterwegs ein paar Fotos", wanderer: "Nur zum Laufen und Plaudern",
-      joinbtn: "Mitkommen", nextd: "Samstag geht nicht? Nächsten Termin erfahren",
-      signup: "Anmelden", first: "Nächster Spaziergang", mailnote: "Ich bestätige bis Freitag 18:00 und schicke den genauen Treffpunkt per E-Mail.",
+      joinbtn: "Mitkommen", nextd: "Keiner dieser Tage passt? Nächsten Termin erfahren",
+      signup: "Anmelden", first: "Nächster Spaziergang", mailnote: "Kreuz alle Tage an, die passen. Ich lege den Tag fest und schicke dir den Treffpunkt.", days: "Tage, die dir passen", eDay: "Kreuz mindestens einen Tag an.",
       fname: "Vorname", email: "E-Mail", about: "Ein Satz über dich (freiwillig)", aboutph: "z. B. Neu in Zürich, mag guten Kaffee", abouth: "Sehen nur die anderen auf deinem Spaziergang.", pay: "Ich bin dabei",
       none: "Wähle zuerst oben deine Rollen. So viele du magst.", some: "Du kommst als: ",
       eRole: "Wähle mindestens eine Rolle.", eName: "Gib deinen Vornamen ein.", eMail: "Diese E-Mail-Adresse sieht nicht richtig aus.",
-      almost: "Du bist dabei!", waitbtn: "Auf die Warteliste", wlH: "Du bist auf der Warteliste", wlP: "Samstag ist voll. Ich schreibe dir zuerst, wenn ein Platz frei wird.", nopay: "Schau in dein Postfach: eine Bestätigung ist unterwegs.", eSend: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.",
+      almost: "Du bist dabei!", waitbtn: "Auf die Warteliste", wlH: "Du bist auf der Warteliste", wlP: "Dieser Spaziergang ist voll. Ich schreibe dir zuerst, wenn ein Platz frei wird.", nopay: "Schau in dein Postfach: eine Bestätigung ist unterwegs.", eSend: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.",
       tbc: "Datum folgt", legal: "Impressum", nlabel: "Keine Zeit oder schon voll? Erfahre den nächsten Termin per E-Mail.", nbtn: "Ich kann nicht, wäre gern beim nächsten Mal dabei", nph: "du@beispiel.ch", nok: "Danke! Ich melde mich zum nächsten Spaziergang.", nerr: "Das hat nicht geklappt. Versuch es nochmal oder schreib mir.", full: "Dieser Spaziergang ist voll. Trag dich auf die Warteliste ein, ich schreibe zuerst, wenn ein Platz frei wird.", calApple: "Apple / Outlook", toRoles: "Weiter zu den Rollen", toJoin: "Weiter zur Anmeldung"
     }
   };
@@ -328,6 +337,10 @@ const ROLES = [
     `<button type="button" class="sign on-pole bolts${r.dir === "l" ? " l" : ""}" data-id="${r.id}" aria-pressed="false"><b>${r.name}</b><span data-t="${r.id}"></span></button>`
   ).join(""));
 
+  const DAYS = CONFIG.walk.days || [];
+  $("days").hidden = !DAYS.length;
+  $("days").innerHTML = DAYS.map(d => `<label class="day"><input type="checkbox" value="${d.id}"><span></span></label>`).join("");
+  if (!CONFIG.walk.start) document.querySelector(".rows .cal").hidden = true;
   $("cal-g").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" + encodeURIComponent("Talkie Walkie Club walk") +
     "&dates=" + CONFIG.walk.start + "/" + CONFIG.walk.end +
@@ -339,6 +352,8 @@ const ROLES = [
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll("[data-tp]").forEach(el => { el.placeholder = t(el.dataset.tp); });
     const w = CONFIG.walk.when[lang]; const el = $("w-when"); el.textContent = w || t("tbc"); el.classList.toggle("tbc", !w);
+    $("days").setAttribute("aria-label", t("days"));
+    $("days").querySelectorAll("input").forEach((i, n) => { i.nextElementSibling.textContent = DAYS[n][lang]; });
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     const cues = document.querySelectorAll(".cue"); if (cues[0]) cues[0].setAttribute("aria-label", t("toRoles")); if (cues[1]) cues[1].setAttribute("aria-label", t("toJoin"));
     $("err").textContent = "";
@@ -522,12 +537,14 @@ const ROLES = [
     const nm = $("fname").value.trim(), em = $("femail").value.trim();
     if (!nm) { err.textContent = t("eName"); $("fname").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = t("eMail"); $("femail").focus(); return; }
+    const days = [...$("days").querySelectorAll("input:checked")].map(i => i.value).join(", ");
+    if (DAYS.length && !days) { err.textContent = t("eDay"); $("days").querySelector("input").focus(); return; }
     $("fbtn").disabled = true;
-    signup({ mode: "join", name: nm, email: em, roles: roleNames, about: $("fabout").value.trim() }, () => {
+    signup({ mode: "join", name: nm, email: em, roles: roleNames, days, about: $("fabout").value.trim() }, () => {
       // fallback: MailerLite's form; the "walk" field marks a sign-up
       const fd = new FormData();
       fd.append("fields[email]", em); fd.append("fields[name]", nm); fd.append("fields[roles]", roleNames);
-      fd.append("fields[language]", lang); fd.append("fields[walk]", CONFIG.walk.id);
+      fd.append("fields[language]", lang); fd.append("fields[walk]", CONFIG.walk.id); if (days) fd.append("fields[days]", days);
       fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
       return fetch(CONFIG.listForm, { method: "POST", body: fd, mode: "no-cors" });
     })

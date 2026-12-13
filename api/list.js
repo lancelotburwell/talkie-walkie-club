@@ -4,8 +4,9 @@
 const GROUP_UPDATES = "206146828697077266"; // walk updates (everyone)
 const GROUP_IN = "206758957720536455";      // 19 dec: in
 const GROUP_WAIT = "206758958461879716";    // 19 dec: waitlist
-const CAP = 8;
-const WALK_NAME = "saturday 19 december, 14:00";
+const CAP = 18;
+const WALK_NAME = "fri 18, sat 19 or sun 20 december, 14:00";
+const DAYS = ["fri", "sat", "sun"];
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -31,7 +32,7 @@ function table(rows, numbered) {
       const f = s.fields || {};
       const when = String(s.subscribed_at || s.created_at || "").slice(5, 16);
       return "<tr>" + (numbered ? "<td>" + (i + 1) + "</td>" : "") +
-        "<td><b>" + esc(f.name) + "</b>" + (f.about ? '<span class="about">' + esc(f.about) + "</span>" : "") + "</td><td>" + esc(f.roles) + "</td>" +
+        "<td><b>" + esc(f.name) + "</b>" + (f.days ? ' <span class="d">' + esc(f.days) + "</span>" : "") + (f.about ? '<span class="about">' + esc(f.about) + "</span>" : "") + "</td><td>" + esc(f.roles) + "</td>" +
         '<td><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + "</a></td><td>" + esc(f.language) + "</td><td>" + esc(when) + "</td></tr>";
     }).join("") + "</table>";
 }
@@ -48,6 +49,7 @@ module.exports = async (req, res) => {
     const emails = list => esc(list.map(s => s.email).join(", "));
     const count = {};
     inn.forEach(s => String((s.fields || {}).roles || "").split(",").map(r => r.trim()).filter(Boolean).forEach(r => { count[r] = (count[r] || 0) + 1; }));
+    const dayCount = DAYS.map(d => d + " " + inn.filter(s => String((s.fields || {}).days || "").includes(d)).length).join(" · ");
     const roles = Object.keys(count).sort((a, b) => count[b] - count[a]).map(r => r + " " + count[r]).join(" · ");
 
     res.setHeader("Content-Type", "text/html; charset=utf-8");
@@ -58,11 +60,12 @@ h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px;padding:6px
 h2.w{background:#e5508f;color:#fff}h2.n{background:#fff}
 .sub{color:#666;margin:0 0 4px}table{border-collapse:collapse;width:100%;background:#fff}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e5e5e5;vertical-align:top}th{font-weight:600;color:#666;font-size:13px}
-td a{color:#222;text-transform:none}.about{display:block;color:#555;text-transform:none;margin-top:2px}.none{color:#888}details{margin-top:8px;font-size:13px;color:#555}details p{text-transform:none;word-break:break-all}
+td a{color:#222;text-transform:none}.d{background:#f0a900;padding:1px 5px;font-size:13px;white-space:nowrap}.about{display:block;color:#555;text-transform:none;margin-top:2px}.none{color:#888}details{margin-top:8px;font-size:13px;color:#555}details p{text-transform:none;word-break:break-all}
 @media(max-width:600px){th:nth-child(n+5),td:nth-child(n+5){display:none}table{font-size:14px}}
 </style></head><body>
 <h1>talkie walkie club · sign-ups</h1>
 <p class="sub">${esc(WALK_NAME)} · <b>${inn.length} of ${CAP}</b> in · ${wait.length} on the waitlist</p>
+${DAYS.length ? '<p class="sub"><b>can make: ' + esc(dayCount) + "</b></p>" : ""}
 ${roles ? '<p class="sub">roles: ' + esc(roles) + "</p>" : ""}
 <h2>in</h2>${table(inn, true)}
 ${inn.length ? "<details><summary>copy all emails</summary><p>" + emails(inn) + "</p></details>" : ""}
